@@ -1,0 +1,1562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Anger Pack">
+<meta name="theme-color" content="#e63946">
+<link rel="manifest" href="manifest.json">
+<title>Kids Anger Management — Interactive Workbook</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Fredoka+One&display=swap" rel="stylesheet">
+<style>
+:root {
+  --red: #e63946;
+  --red-light: #ffeaec;
+  --orange: #f4a261;
+  --orange-light: #fff2e8;
+  --yellow: #f9c74f;
+  --yellow-light: #fffae8;
+  --teal: #2ec4b6;
+  --teal-light: #e6faf8;
+  --green: #57cc99;
+  --green-light: #edfaf3;
+  --purple: #9b5de5;
+  --purple-light: #f4eeff;
+  --blue: #3a86ff;
+  --blue-light: #eaf2ff;
+  --ink: #1a1a2e;
+  --ink-soft: #3d3a55;
+  --muted: #7a7590;
+  --bg: #fffdf9;
+  --nav-h: 58px;
+  --bottom-h: 60px;
+  --safe-b: env(safe-area-inset-bottom, 0px);
+  --r: 16px;
+  --r-lg: 24px;
+  --shadow: 0 3px 16px rgba(26,26,46,0.09);
+  --shadow-lg: 0 6px 32px rgba(26,26,46,0.13);
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 16px; -webkit-text-size-adjust: 100%; }
+body {
+  font-family: 'Nunito', sans-serif;
+  color: var(--ink); background: var(--bg);
+  overflow-x: hidden; -webkit-font-smoothing: antialiased;
+}
+body::before {
+  content: '';
+  position: fixed; inset: 0; pointer-events: none; z-index: 0; opacity: 0.5;
+  background-image: radial-gradient(circle, rgba(249,199,79,0.12) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* NAV */
+.top-nav {
+  position: fixed; top: 0; left: 0; right: 0;
+  height: var(--nav-h); z-index: 200;
+  background: rgba(255,253,249,0.94);
+  backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+  border-bottom: 2px solid rgba(249,199,79,0.25);
+  display: flex; align-items: center;
+  padding: 0 14px; gap: 10px;
+}
+.nav-back {
+  color: var(--red); font-size: 1.3rem;
+  background: none; border: none; cursor: pointer;
+  text-decoration: none; display: flex; align-items: center;
+  flex-shrink: 0; padding: 4px;
+}
+.nav-title {
+  font-family: 'Fredoka One', sans-serif;
+  font-size: 1.05rem; color: var(--ink);
+  flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.nav-badge {
+  background: var(--yellow); color: var(--ink);
+  font-size: 0.7rem; font-weight: 800;
+  padding: 3px 10px; border-radius: 100px; flex-shrink: 0;
+}
+.menu-btn {
+  background: var(--red); color: white;
+  border: none; border-radius: 10px;
+  width: 32px; height: 32px;
+  display: grid; place-items: center;
+  cursor: pointer; font-size: 0.9rem;
+  flex-shrink: 0;
+}
+
+/* DRAWER */
+.overlay {
+  position: fixed; inset: 0;
+  background: rgba(26,26,46,0.45);
+  z-index: 300; opacity: 0; pointer-events: none;
+  transition: opacity 0.25s;
+}
+.overlay.open { opacity: 1; pointer-events: all; }
+.drawer {
+  position: fixed; top: 0; right: 0; bottom: 0;
+  width: min(300px, 85vw);
+  background: var(--bg); z-index: 301;
+  transform: translateX(100%);
+  transition: transform 0.3s cubic-bezier(.4,0,.2,1);
+  overflow-y: auto; padding: 16px;
+  padding-top: calc(var(--nav-h) + 12px);
+}
+.drawer.open { transform: none; }
+.drawer-label {
+  font-size: 0.68rem; font-weight: 800;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--muted); margin-bottom: 10px;
+}
+.drawer-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 12px; border-radius: 12px;
+  cursor: pointer; margin-bottom: 4px;
+  background: none; border: none; width: 100%;
+  text-align: left; font-family: 'Nunito', sans-serif;
+  font-size: 0.88rem; font-weight: 700; color: var(--ink-soft);
+  transition: background 0.15s;
+}
+.drawer-item:hover { background: var(--yellow-light); }
+.drawer-item.active { background: var(--red); color: white; }
+.drawer-item-icon { font-size: 1rem; flex-shrink: 0; }
+.drawer-item-num {
+  width: 22px; height: 22px; border-radius: 6px;
+  background: rgba(230,57,70,0.12);
+  display: grid; place-items: center;
+  font-size: 0.68rem; font-weight: 800; flex-shrink: 0;
+  color: var(--red);
+}
+.drawer-item.active .drawer-item-num { background: rgba(255,255,255,0.2); color: white; }
+
+/* PAGES */
+.page {
+  display: none; min-height: 100vh;
+  padding-top: var(--nav-h);
+  padding-bottom: calc(var(--bottom-h) + var(--safe-b));
+  animation: pgIn 0.3s ease; position: relative; z-index: 1;
+}
+.page.active { display: block; }
+@keyframes pgIn { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:none; } }
+
+.page-inner {
+  max-width: 720px; margin: 0 auto;
+  padding: 24px 18px 28px;
+}
+@media (max-width: 460px) { .page-inner { padding: 18px 14px 24px; } }
+
+/* PAGE BG */
+#cover { background: linear-gradient(160deg, #1a1a2e 0%, #2d2030 50%, #3a1a2a 100%); }
+#cover.active { display: flex; flex-direction: column; align-items: center; justify-content: center; }
+#thermo { background: linear-gradient(180deg, var(--red-light) 0%, var(--bg) 60%); }
+#body-map { background: linear-gradient(180deg, var(--orange-light) 0%, var(--bg) 60%); }
+#stc { background: linear-gradient(180deg, var(--yellow-light) 0%, var(--bg) 60%); }
+#toolbox { background: linear-gradient(180deg, var(--teal-light) 0%, var(--bg) 60%); }
+#journal { background: linear-gradient(180deg, var(--purple-light) 0%, var(--bg) 60%); }
+#scenarios { background: linear-gradient(180deg, var(--red-light) 0%, var(--bg) 60%); }
+#tracker { background: linear-gradient(180deg, var(--blue-light) 0%, var(--bg) 60%); }
+#badges { background: linear-gradient(180deg, var(--yellow-light) 0%, var(--bg) 60%); }
+
+/* TYPOGRAPHY */
+.page-tag {
+  font-size: 0.66rem; font-weight: 800;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--muted); margin-bottom: 6px;
+}
+.page-title {
+  font-family: 'Fredoka One', sans-serif;
+  font-size: clamp(1.8rem, 6vw, 2.8rem);
+  line-height: 1.1; color: var(--ink); margin-bottom: 6px;
+}
+.page-sub { font-size: 0.95rem; color: var(--muted); line-height: 1.65; margin-bottom: 20px; }
+.divider {
+  height: 3px; border-radius: 100px;
+  background: linear-gradient(90deg, var(--yellow), var(--orange), transparent);
+  margin: 14px 0 20px;
+}
+
+/* CARDS */
+.card {
+  background: white; border-radius: var(--r);
+  padding: 18px; box-shadow: var(--shadow);
+  margin-bottom: 12px;
+  border: 2px solid rgba(26,26,46,0.04);
+}
+
+/* INPUTS */
+.field-label {
+  display: block; font-size: 0.68rem; font-weight: 800;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  margin-bottom: 8px; color: var(--red);
+}
+.fl-orange { color: #c4500a; }
+.fl-teal { color: #1a8a82; }
+.fl-green { color: #2d7a55; }
+.fl-purple { color: var(--purple); }
+.fl-blue { color: var(--blue); }
+
+textarea, input[type="text"] {
+  width: 100%; border: none;
+  border-bottom: 2px solid rgba(230,57,70,0.18);
+  background: transparent;
+  font-family: 'Nunito', sans-serif; font-size: 0.92rem;
+  color: var(--ink); padding: 6px 2px; resize: none; outline: none;
+  transition: border-color 0.2s; line-height: 1.65;
+  -webkit-appearance: none;
+}
+textarea:focus, input[type="text"]:focus { border-bottom-color: var(--red); }
+textarea { min-height: 68px; }
+textarea.sm { min-height: 52px; }
+
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+@media (max-width: 500px) { .two-col { grid-template-columns: 1fr; } }
+
+/* COVER */
+.cover-orb {
+  position: absolute; border-radius: 50%;
+  filter: blur(70px); opacity: 0.2; pointer-events: none;
+}
+.co1 { width: 400px; height: 400px; background: #e63946; top: -100px; right: -80px; }
+.co2 { width: 300px; height: 300px; background: #f9c74f; bottom: -60px; left: -60px; }
+.cover-inner {
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  text-align: center; padding: 90px 20px;
+  min-height: 100vh; position: relative; z-index: 1;
+}
+.cover-emoji { font-size: 4rem; margin-bottom: 14px; animation: bounce 2s ease-in-out infinite; }
+@keyframes bounce { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-12px)} }
+.cover-title {
+  font-family: 'Fredoka One', sans-serif;
+  font-size: clamp(2.4rem, 10vw, 4.5rem);
+  color: white; line-height: 1.05;
+  margin-bottom: 6px;
+}
+.cover-title .red { color: var(--yellow); }
+.cover-sub { font-size: 1rem; color: rgba(255,255,255,0.65); margin-bottom: 26px; }
+.cover-chips { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 28px; }
+.cover-chip {
+  background: rgba(255,255,255,0.1);
+  border: 1.5px solid rgba(255,255,255,0.2);
+  border-radius: 10px; padding: 5px 12px;
+  font-size: 0.78rem; font-weight: 700;
+  color: rgba(255,255,255,0.8);
+}
+.cover-cta {
+  background: var(--yellow); color: var(--ink);
+  border: none; border-radius: 100px;
+  padding: 14px 36px;
+  font-family: 'Fredoka One', sans-serif;
+  font-size: 1.1rem; cursor: pointer;
+  box-shadow: 0 6px 20px rgba(249,199,79,0.5);
+  transition: all 0.2s;
+}
+.cover-cta:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(249,199,79,0.55); }
+
+/* ── THERMOMETER ── */
+.thermo-container {
+  display: flex; flex-direction: column;
+  gap: 10px; margin-bottom: 20px;
+}
+.thermo-level {
+  display: flex; align-items: center; gap: 12px;
+  padding: 14px 16px; border-radius: 14px;
+  cursor: pointer; transition: all 0.2s;
+  border: 2.5px solid transparent;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+.thermo-level:hover { transform: translateX(4px); }
+.thermo-level.selected { transform: translateX(6px); box-shadow: var(--shadow); }
+.tl-emoji { font-size: 1.6rem; flex-shrink: 0; transition: transform 0.2s; }
+.thermo-level.selected .tl-emoji { transform: scale(1.2); }
+.tl-body { flex: 1; }
+.tl-name { font-family: 'Fredoka One', sans-serif; font-size: 1rem; margin-bottom: 2px; }
+.tl-desc { font-size: 0.78rem; color: var(--muted); font-weight: 600; }
+.tl-check {
+  width: 24px; height: 24px; border-radius: 50%;
+  border: 2.5px solid currentColor; flex-shrink: 0;
+  display: grid; place-items: center;
+  transition: all 0.2s;
+}
+.thermo-level.selected .tl-check { background: currentColor; }
+.thermo-level.selected .tl-check::after { content: '✓'; color: white; font-size: 12px; font-weight: 900; }
+
+.tl-explosive { background: rgba(139,0,0,0.09); border-color: rgba(139,0,0,0.22); color: #8b0000; }
+.tl-vangry { background: rgba(230,57,70,0.09); border-color: rgba(230,57,70,0.22); color: var(--red); }
+.tl-angry { background: rgba(244,162,97,0.14); border-color: rgba(244,162,97,0.3); color: #c4500a; }
+.tl-upset { background: rgba(249,199,79,0.14); border-color: rgba(249,199,79,0.3); color: #9a7000; }
+.tl-bothered { background: rgba(87,204,153,0.12); border-color: rgba(87,204,153,0.28); color: #2d7a55; }
+.tl-calm { background: rgba(46,196,182,0.12); border-color: rgba(46,196,182,0.28); color: #1a8a82; }
+
+.thermo-result {
+  border-radius: var(--r); padding: 16px 18px;
+  margin-top: 4px; display: none;
+}
+.thermo-result.show { display: block; }
+
+.thermo-fields { display: none; }
+.thermo-fields.show { display: block; }
+
+/* BODY MAP */
+.body-map-wrap {
+  background: white; border-radius: var(--r-lg);
+  padding: 20px; box-shadow: var(--shadow);
+  display: flex; flex-direction: column; align-items: center;
+  margin-bottom: 16px;
+}
+.body-svg-container {
+  position: relative; width: 100%; max-width: 340px;
+  margin: 16px 0;
+}
+.body-svg-container svg { width: 100%; height: auto; }
+.body-tag-btn {
+  position: absolute;
+  background: white; border: 2.5px solid;
+  border-radius: 100px; padding: 5px 11px;
+  font-size: 0.72rem; font-weight: 800;
+  cursor: pointer; transition: all 0.2s;
+  white-space: nowrap; box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  -webkit-tap-highlight-color: transparent;
+}
+.body-tag-btn.on { color: white !important; }
+.body-tag-btn[data-part="face"]    { top: 3%; left: 2%; border-color: var(--red); color: var(--red); }
+.body-tag-btn[data-part="ears"]    { top: 12%; left: 2%; border-color: var(--orange); color: var(--orange); }
+.body-tag-btn[data-part="fists"]   { top: 38%; left: 2%; border-color: var(--purple); color: var(--purple); }
+.body-tag-btn[data-part="stomp"]   { bottom: 2%; left: 2%; border-color: #8b0000; color: #8b0000; }
+.body-tag-btn[data-part="thoughts"]{ top: 3%; right: 2%; border-color: var(--teal); color: var(--teal); }
+.body-tag-btn[data-part="heart"]   { top: 24%; right: 2%; border-color: var(--red); color: var(--red); }
+.body-tag-btn[data-part="tummy"]   { top: 42%; right: 2%; border-color: var(--yellow); color: #9a7000; }
+.body-tag-btn[data-part="legs"]    { bottom: 16%; right: 2%; border-color: var(--green); color: var(--green); }
+.body-tag-btn[data-part="face"].on    { background: var(--red); }
+.body-tag-btn[data-part="ears"].on    { background: var(--orange); }
+.body-tag-btn[data-part="fists"].on   { background: var(--purple); }
+.body-tag-btn[data-part="stomp"].on   { background: #8b0000; }
+.body-tag-btn[data-part="thoughts"].on{ background: var(--teal); }
+.body-tag-btn[data-part="heart"].on   { background: var(--red); }
+.body-tag-btn[data-part="tummy"].on   { background: var(--yellow); color: var(--ink) !important; }
+.body-tag-btn[data-part="legs"].on    { background: var(--green); }
+
+.body-selected-label {
+  font-size: 0.82rem; font-weight: 700; color: var(--muted);
+  text-align: center; min-height: 24px;
+}
+
+/* STOP THINK CHOOSE */
+.stc-card {
+  border-radius: var(--r-lg); padding: 20px;
+  margin-bottom: 12px; border: 2.5px solid transparent;
+  position: relative;
+}
+.stc-card.stop { background: rgba(230,57,70,0.09); border-color: rgba(230,57,70,0.25); }
+.stc-card.think { background: rgba(58,134,255,0.09); border-color: rgba(58,134,255,0.22); }
+.stc-card.choose { background: rgba(46,196,182,0.09); border-color: rgba(46,196,182,0.22); }
+.stc-header { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+.stc-icon {
+  width: 48px; height: 48px; border-radius: 14px;
+  display: grid; place-items: center; font-size: 24px; flex-shrink: 0;
+}
+.stc-name {
+  font-family: 'Fredoka One', sans-serif; font-size: 1.5rem;
+}
+.stop .stc-name { color: var(--red); }
+.think .stc-name { color: var(--blue); }
+.choose .stc-name { color: #1a8a82; }
+.stc-desc { font-size: 0.88rem; color: var(--ink-soft); font-weight: 700; margin-bottom: 4px; }
+.stc-hint { font-size: 0.78rem; color: var(--muted); font-style: italic; margin-bottom: 10px; }
+
+.stc-practice {
+  background: var(--yellow-light); border-radius: var(--r);
+  padding: 16px; border: 2px solid rgba(249,199,79,0.4);
+}
+.stc-practice-title { font-size: 0.78rem; font-weight: 800; color: #9a7000; margin-bottom: 10px; }
+.stc-row { margin-bottom: 10px; }
+.stc-row label { font-size: 0.78rem; font-weight: 800; color: var(--ink-soft); display: block; margin-bottom: 4px; }
+
+/* TOOLBOX */
+.tools-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 16px; }
+@media (max-width: 400px) { .tools-grid { grid-template-columns: 1fr; } }
+.tool-card {
+  background: white; border-radius: var(--r);
+  padding: 16px; box-shadow: var(--shadow);
+  border: 2.5px solid transparent;
+  cursor: pointer; transition: all 0.2s;
+  text-align: center; position: relative;
+  -webkit-tap-highlight-color: transparent;
+}
+.tool-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+.tool-card.on { border-color: var(--teal); background: var(--teal-light); }
+.tool-card.on::after {
+  content: '✓'; position: absolute; top: 8px; right: 10px;
+  color: var(--teal); font-size: 1rem; font-weight: 900;
+}
+.tool-emoji { font-size: 2rem; margin-bottom: 8px; }
+.tool-name { font-family: 'Fredoka One', sans-serif; font-size: 0.95rem; color: var(--ink); margin-bottom: 4px; }
+.tool-desc { font-size: 0.76rem; color: var(--muted); line-height: 1.4; }
+
+.toolbox-fav {
+  background: var(--teal-light); border-radius: var(--r);
+  padding: 16px; border: 2px solid rgba(46,196,182,0.3);
+  margin-top: 4px;
+}
+.toolbox-fav label { font-size: 0.78rem; font-weight: 800; color: #1a8a82; display: block; margin-bottom: 8px; }
+.toolbox-fav-selected { font-size: 0.88rem; font-weight: 700; color: var(--ink-soft); min-height: 24px; }
+
+/* JOURNAL FIELDS */
+.journal-field {
+  border-radius: var(--r); padding: 16px;
+  margin-bottom: 12px; border: 2px solid transparent;
+}
+.jf-purple { background: var(--purple-light); border-color: rgba(155,93,229,0.25); }
+.jf-red { background: var(--red-light); border-color: rgba(230,57,70,0.22); }
+.jf-orange { background: var(--orange-light); border-color: rgba(244,162,97,0.3); }
+.jf-teal { background: var(--teal-light); border-color: rgba(46,196,182,0.25); }
+.jf-green { background: var(--green-light); border-color: rgba(87,204,153,0.25); }
+.jf-label {
+  font-size: 0.68rem; font-weight: 800;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  display: block; margin-bottom: 8px;
+}
+.jf-purple .jf-label { color: var(--purple); }
+.jf-red .jf-label { color: var(--red); }
+.jf-orange .jf-label { color: #c4500a; }
+.jf-teal .jf-label { color: #1a8a82; }
+.jf-green .jf-label { color: #2d7a55; }
+
+.feeling-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.feeling-chip {
+  background: white; border: 2px solid rgba(26,26,46,0.1);
+  border-radius: 100px; padding: 6px 14px;
+  font-size: 0.82rem; font-weight: 800; cursor: pointer;
+  transition: all 0.18s; -webkit-tap-highlight-color: transparent;
+}
+.feeling-chip:hover { border-color: var(--red); color: var(--red); }
+.feeling-chip.on { background: var(--red); color: white; border-color: var(--red); }
+
+.after-chips { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
+.after-chip {
+  padding: 8px 16px; border-radius: 100px;
+  font-size: 0.84rem; font-weight: 800;
+  cursor: pointer; border: 2.5px solid transparent;
+  transition: all 0.18s; -webkit-tap-highlight-color: transparent;
+}
+.ac-calm { background: var(--teal-light); color: #1a8a82; border-color: rgba(46,196,182,0.3); }
+.ac-same { background: rgba(26,26,46,0.06); color: var(--muted); border-color: rgba(26,26,46,0.12); }
+.ac-better { background: var(--green-light); color: #2d7a55; border-color: rgba(87,204,153,0.3); }
+.ac-upset { background: var(--red-light); color: var(--red); border-color: rgba(230,57,70,0.22); }
+.after-chip.on { box-shadow: var(--shadow); transform: scale(1.04); filter: brightness(0.95); }
+
+/* SCENARIOS */
+.scenario-block { margin-bottom: 20px; }
+.scenario-title {
+  background: var(--red-light); border-radius: var(--r) var(--r) 0 0;
+  padding: 14px 16px; font-size: 0.95rem; font-weight: 800;
+  color: var(--ink); border: 2px solid rgba(230,57,70,0.2);
+  border-bottom: none;
+}
+.scenario-options {
+  background: white; border-radius: 0 0 var(--r) var(--r);
+  overflow: hidden; border: 2px solid rgba(230,57,70,0.15);
+  box-shadow: var(--shadow);
+}
+.scen-opt {
+  display: flex; align-items: center; gap: 12px;
+  padding: 13px 16px; cursor: pointer;
+  transition: background 0.15s; border-bottom: 1px solid rgba(0,0,0,0.05);
+  -webkit-tap-highlight-color: transparent;
+}
+.scen-opt:last-child { border-bottom: none; }
+.scen-opt:hover { background: rgba(249,199,79,0.1); }
+.scen-opt .so-circle {
+  width: 22px; height: 22px; border-radius: 50%;
+  border: 2.5px solid rgba(26,26,46,0.2);
+  flex-shrink: 0; display: grid; place-items: center;
+  transition: all 0.18s;
+}
+.scen-opt .so-text { font-size: 0.88rem; font-weight: 700; }
+.scen-opt.chosen .so-circle {
+  background: var(--teal); border-color: var(--teal);
+}
+.scen-opt.chosen .so-circle::after { content: '✓'; color: white; font-size: 11px; font-weight: 900; }
+.scen-opt.chosen.best { background: var(--teal-light); }
+.scen-opt.chosen.best .so-text { color: #1a8a82; }
+.scen-opt.chosen:not(.best) { background: rgba(230,57,70,0.07); }
+.scen-opt.chosen:not(.best) .so-circle { background: rgba(230,57,70,0.5); border-color: var(--red); }
+.scen-opt.chosen:not(.best) .so-circle::after { content: '✗'; }
+
+.scen-feedback {
+  margin-top: 8px; padding: 10px 14px;
+  border-radius: 10px; font-size: 0.84rem; font-weight: 800;
+  display: none;
+}
+.scen-feedback.show { display: block; }
+.scen-feedback.good { background: var(--teal-light); color: #1a8a82; border: 1.5px solid rgba(46,196,182,0.3); }
+.scen-feedback.try { background: var(--orange-light); color: #c4500a; border: 1.5px solid rgba(244,162,97,0.3); }
+
+.my-scenario { background: white; border-radius: var(--r); padding: 18px; box-shadow: var(--shadow); margin-top: 8px; }
+
+/* TRACKER */
+.tracker-grid {
+  width: 100%; border-collapse: collapse;
+  background: white; border-radius: var(--r);
+  overflow: hidden; box-shadow: var(--shadow);
+  margin-bottom: 14px;
+}
+.tracker-grid th {
+  font-size: 0.62rem; font-weight: 800;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  padding: 10px 6px; text-align: center;
+  background: var(--ink); color: white;
+}
+.tracker-grid th.row-header { text-align: left; padding-left: 12px; }
+.tracker-grid td {
+  padding: 8px 6px; text-align: center;
+  border-bottom: 1px solid rgba(0,0,0,0.04);
+  vertical-align: middle;
+}
+.tracker-grid tr:last-child td { border-bottom: none; }
+.tracker-grid .row-label {
+  text-align: left; padding-left: 12px;
+  font-size: 0.75rem; font-weight: 800; color: var(--ink-soft);
+  background: rgba(249,199,79,0.1);
+  border-right: 2px solid rgba(249,199,79,0.3);
+}
+.tracker-grid input[type="text"] {
+  width: 100%; font-size: 0.72rem; text-align: center;
+  border: none; border-bottom: 1.5px solid rgba(26,26,46,0.12);
+  padding: 3px 2px; min-height: auto;
+}
+.tracker-grid input[type="text"]:focus { border-bottom-color: var(--red); }
+.anger-select {
+  width: 36px; height: 36px; border-radius: 50%;
+  border: 2.5px solid rgba(26,26,46,0.15);
+  display: grid; place-items: center;
+  font-family: 'Fredoka One', sans-serif;
+  font-size: 1rem; cursor: pointer; margin: 0 auto;
+  transition: all 0.18s; background: white;
+  -webkit-tap-highlight-color: transparent;
+}
+.anger-select:hover { background: var(--red-light); border-color: var(--red); }
+.anger-select.l1 { background: var(--teal-light); border-color: var(--teal); color: #1a8a82; }
+.anger-select.l2 { background: var(--green-light); border-color: var(--green); color: #2d7a55; }
+.anger-select.l3 { background: var(--yellow-light); border-color: var(--yellow); color: #9a7000; }
+.anger-select.l4 { background: var(--orange-light); border-color: var(--orange); color: #c4500a; }
+.anger-select.l5 { background: var(--red-light); border-color: var(--red); color: var(--red); }
+.yes-no {
+  width: 30px; height: 30px; border-radius: 8px;
+  border: 2px solid rgba(26,26,46,0.12);
+  display: grid; place-items: center;
+  cursor: pointer; margin: 0 auto; transition: all 0.18s;
+  font-size: 1rem; background: white;
+}
+.yes-no:hover { background: var(--green-light); }
+.yes-no.yes { background: var(--green); border-color: var(--green); }
+.yes-no.no  { background: var(--red-light); border-color: var(--red); }
+
+.tracker-reflection {
+  background: var(--yellow-light); border-radius: var(--r);
+  padding: 16px; border: 2px solid rgba(249,199,79,0.4);
+}
+.tracker-reflection .field-label { color: #9a7000; }
+.tr-row { margin-bottom: 10px; }
+.tr-row:last-child { margin-bottom: 0; }
+
+/* BADGES */
+.badges-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 18px; }
+@media (max-width: 360px) { .badges-grid { grid-template-columns: repeat(2, 1fr); } }
+.badge-card {
+  background: white; border-radius: var(--r-lg);
+  padding: 18px 12px; text-align: center;
+  box-shadow: var(--shadow);
+  border: 3px solid rgba(26,26,46,0.06);
+  position: relative; transition: all 0.25s;
+}
+.badge-card.earned {
+  border-color: var(--yellow);
+  box-shadow: var(--shadow-lg), 0 0 0 3px rgba(249,199,79,0.3);
+}
+.badge-card.locked { opacity: 0.45; filter: grayscale(0.7); }
+.badge-medal {
+  width: 72px; height: 72px; border-radius: 50%;
+  display: grid; place-items: center;
+  font-size: 2rem; margin: 0 auto 10px;
+  border: 4px solid; position: relative;
+  transition: transform 0.25s;
+}
+.badge-card.earned .badge-medal { transform: scale(1.05); }
+.badge-ribbon {
+  width: 0; height: 0;
+  border-left: 18px solid transparent;
+  border-right: 18px solid transparent;
+  margin: -2px auto 0;
+}
+.badge-name {
+  font-family: 'Fredoka One', sans-serif;
+  font-size: 0.88rem; color: var(--ink); margin-top: 8px; line-height: 1.2;
+}
+.badge-star {
+  position: absolute; top: -8px; right: -8px;
+  font-size: 1.3rem; display: none;
+}
+.badge-card.earned .badge-star { display: block; animation: spin 3s linear infinite; }
+@keyframes spin { 0%{transform:rotate(0)} 100%{transform:rotate(360deg)} }
+.badge-lock { font-size: 1rem; margin-top: 6px; color: var(--muted); }
+.badge-card.earned .badge-lock { display: none; }
+
+.badge-earn-hint {
+  background: var(--yellow-light); border-radius: var(--r);
+  padding: 14px 16px; border: 2px solid rgba(249,199,79,0.4);
+  font-size: 0.84rem; font-weight: 700; color: #9a7000;
+  text-align: center; margin-bottom: 14px;
+}
+
+.badge-progress {
+  background: white; border-radius: var(--r);
+  padding: 14px 16px; box-shadow: var(--shadow); margin-bottom: 12px;
+}
+.badge-progress-bar-wrap {
+  background: rgba(26,26,46,0.06); border-radius: 100px;
+  height: 10px; margin: 10px 0 6px; overflow: hidden;
+}
+.badge-progress-bar {
+  height: 100%; border-radius: 100px;
+  background: linear-gradient(90deg, var(--yellow), var(--orange));
+  transition: width 0.5s ease;
+}
+.badge-progress-label { font-size: 0.78rem; font-weight: 800; color: var(--muted); }
+
+/* BOTTOM BAR */
+.bottom-bar {
+  position: fixed; bottom: 0; left: 0; right: 0;
+  height: calc(var(--bottom-h) + var(--safe-b));
+  padding-bottom: var(--safe-b);
+  background: rgba(255,253,249,0.95);
+  backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+  border-top: 2px solid rgba(249,199,79,0.25);
+  display: flex; align-items: center;
+  justify-content: space-between;
+  padding-left: 14px; padding-right: 14px;
+  z-index: 100;
+}
+.bar-btn {
+  background: none; border: none;
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.88rem; font-weight: 800;
+  color: var(--red); cursor: pointer;
+  padding: 8px 16px; border-radius: 100px;
+  transition: all 0.18s; display: flex; align-items: center; gap: 6px;
+  -webkit-tap-highlight-color: transparent;
+}
+.bar-btn:hover { background: var(--red-light); }
+.bar-btn:disabled { color: var(--muted); cursor: default; }
+.bar-btn:disabled:hover { background: none; }
+.bar-progress { font-size: 0.75rem; color: var(--muted); font-weight: 800; }
+
+/* TOAST */
+.toast {
+  position: fixed; bottom: calc(var(--bottom-h) + 10px + var(--safe-b)); right: 14px;
+  background: var(--green); color: white;
+  padding: 7px 16px; border-radius: 100px;
+  font-size: 0.78rem; font-weight: 800;
+  opacity: 0; transform: translateY(8px);
+  transition: all 0.25s; z-index: 500; pointer-events: none;
+}
+.toast.show { opacity: 1; transform: none; }
+
+/* INSTALL BANNER */
+.install-banner {
+  display: none; position: fixed;
+  bottom: calc(var(--bottom-h) + 10px + var(--safe-b));
+  left: 14px; right: 14px;
+  background: var(--ink); color: white;
+  border-radius: var(--r); padding: 14px 16px;
+  z-index: 400; box-shadow: var(--shadow-lg);
+  align-items: center; gap: 12px; flex-wrap: wrap;
+}
+.install-banner.show { display: flex; }
+.install-banner p { font-size: 0.84rem; flex: 1; min-width: 140px; }
+.install-banner p strong { color: var(--yellow); }
+.install-close { background: none; border: none; color: rgba(255,255,255,0.5); font-size: 1.2rem; cursor: pointer; }
+.btn-install { background: var(--yellow); color: var(--ink); border: none; border-radius: 100px; padding: 7px 16px; font-family: 'Nunito', sans-serif; font-size: 0.82rem; font-weight: 800; cursor: pointer; }
+
+/* MISC */
+.section-gap { margin-top: 18px; }
+.hand {
+  font-family: 'Fredoka One', sans-serif;
+  font-size: 1.2rem; text-align: center;
+  color: var(--ink-soft); margin: 16px 0;
+}
+.quote-block {
+  border-radius: var(--r); padding: 16px 18px;
+  text-align: center; font-size: 0.9rem; font-weight: 700;
+  line-height: 1.6; margin: 14px 0;
+}
+.q-yellow { background: var(--yellow-light); color: #9a7000; border: 2px solid rgba(249,199,79,0.4); }
+.q-teal { background: var(--teal-light); color: #1a8a82; border: 2px solid rgba(46,196,182,0.3); }
+.q-ink { background: var(--ink); color: white; }
+.bonus-pill {
+  display: inline-block; padding: 4px 14px; border-radius: 100px;
+  font-size: 0.68rem; font-weight: 800;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  color: white; margin-bottom: 10px;
+}
+.bp-teal { background: var(--teal); }
+.bp-yellow { background: #9a7000; }
+
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(230,57,70,0.3); border-radius: 100px; }
+</style>
+</head>
+<body>
+
+<div class="top-nav">
+  <a class="nav-back" href="index.html">←</a>
+  <div class="nav-title" id="navTitle">Anger Management Pack</div>
+  <div class="nav-badge" id="navBadge">1/9</div>
+  <button class="menu-btn" onclick="toggleDrawer()">☰</button>
+</div>
+
+<div class="overlay" id="overlay" onclick="closeDrawer()"></div>
+<div class="drawer" id="drawer"><div class="drawer-label">All pages</div><div id="drawerList"></div></div>
+
+<div class="toast" id="toast">Saved ✓</div>
+
+<div class="install-banner" id="installBanner">
+  <p><strong>Install the app</strong> — Add to your home screen for offline use.</p>
+  <button class="btn-install" id="installBtn">Install</button>
+  <button class="install-close" onclick="dismissInstall()">✕</button>
+</div>
+
+<!-- ==================== COVER ==================== -->
+<div id="cover" class="page active">
+  <div class="cover-orb co1"></div>
+  <div class="cover-orb co2"></div>
+  <div class="cover-inner">
+    <div class="cover-emoji">😤</div>
+    <div class="cover-title">ANGER<br><span class="red">MANAGEMENT</span><br>PACK</div>
+    <div class="cover-sub">Interactive Workbook · Ages 5–12</div>
+    <div class="cover-chips">
+      <div class="cover-chip">🌡️ Thermometer</div>
+      <div class="cover-chip">📓 Journal</div>
+      <div class="cover-chip">🎯 Quiz</div>
+      <div class="cover-chip">📊 Tracker</div>
+      <div class="cover-chip">🏅 Badges</div>
+    </div>
+    <button class="cover-cta" onclick="goTo('thermo')">Let's Start! →</button>
+  </div>
+</div>
+
+<!-- ==================== THERMOMETER ==================== -->
+<div id="thermo" class="page">
+  <div class="page-inner">
+    <div class="page-tag">Page 2 · Thermometer</div>
+    <div class="page-title">🌡️ How Big Is My Anger?</div>
+    <div class="page-sub">Tap the level that matches how you feel right now.</div>
+    <div class="divider"></div>
+
+    <div class="thermo-container" id="thermoContainer">
+      <div class="thermo-level tl-explosive" data-level="explosive" onclick="selectThermo(this)">
+        <div class="tl-emoji">💥</div>
+        <div class="tl-body">
+          <div class="tl-name">Explosive!</div>
+          <div class="tl-desc">About to lose control: STOP!</div>
+        </div>
+        <div class="tl-check"></div>
+      </div>
+      <div class="thermo-level tl-vangry" data-level="vangry" onclick="selectThermo(this)">
+        <div class="tl-emoji">😡</div>
+        <div class="tl-body">
+          <div class="tl-name">Very Angry</div>
+          <div class="tl-desc">Want to shout or hit something</div>
+        </div>
+        <div class="tl-check"></div>
+      </div>
+      <div class="thermo-level tl-angry" data-level="angry" onclick="selectThermo(this)">
+        <div class="tl-emoji">😠</div>
+        <div class="tl-body">
+          <div class="tl-name">Angry</div>
+          <div class="tl-desc">My heart is beating fast</div>
+        </div>
+        <div class="tl-check"></div>
+      </div>
+      <div class="thermo-level tl-upset" data-level="upset" onclick="selectThermo(this)">
+        <div class="tl-emoji">😟</div>
+        <div class="tl-body">
+          <div class="tl-name">Upset</div>
+          <div class="tl-desc">My tummy feels tight</div>
+        </div>
+        <div class="tl-check"></div>
+      </div>
+      <div class="thermo-level tl-bothered" data-level="bothered" onclick="selectThermo(this)">
+        <div class="tl-emoji">😕</div>
+        <div class="tl-body">
+          <div class="tl-name">A Little Bothered</div>
+          <div class="tl-desc">Something is bothering me a little</div>
+        </div>
+        <div class="tl-check"></div>
+      </div>
+      <div class="thermo-level tl-calm" data-level="calm" onclick="selectThermo(this)">
+        <div class="tl-emoji">😊</div>
+        <div class="tl-body">
+          <div class="tl-name">Calm</div>
+          <div class="tl-desc">Feeling peaceful and relaxed</div>
+        </div>
+        <div class="tl-check"></div>
+      </div>
+    </div>
+
+    <div class="thermo-result q-yellow" id="thermoResult">
+      Select a level above to see your result.
+    </div>
+
+    <div class="thermo-fields card section-gap" id="thermoFields">
+      <span class="field-label">What made me feel this way?</span>
+      <textarea id="th_why" rows="3" placeholder="Write or draw what happened..." oninput="sv('th_why',this.value)"></textarea>
+      <span class="field-label fl-teal" style="margin-top:12px">What can help me calm down?</span>
+      <textarea id="th_help" class="sm" rows="2" placeholder="Box breathing? Walk away? Draw it out?" oninput="sv('th_help',this.value)"></textarea>
+    </div>
+
+    <div class="quote-block q-teal section-gap">🌟 Noticing how you feel is the first step to calming down!</div>
+  </div>
+</div>
+
+<!-- ==================== BODY MAP ==================== -->
+<div id="body-map" class="page">
+  <div class="page-inner">
+    <div class="page-tag">Page 3 · Body Awareness</div>
+    <div class="page-title">🧍 Where Do I Feel Anger?</div>
+    <div class="page-sub">Tap the body parts where you feel anger. Every body is different!</div>
+    <div class="divider"></div>
+
+    <div class="body-map-wrap">
+      <div class="body-selected-label" id="bodyLabel">Tap a label to select it 👇</div>
+      <div class="body-svg-container">
+        <!-- simple body figure SVG -->
+        <svg viewBox="0 0 200 380" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- head -->
+          <circle cx="100" cy="52" r="38" stroke="#1a1a2e" stroke-width="3" fill="#fde8d0"/>
+          <!-- body -->
+          <rect x="65" y="88" width="70" height="120" rx="20" stroke="#1a1a2e" stroke-width="3" fill="#fde8d0"/>
+          <!-- left arm -->
+          <rect x="30" y="92" width="36" height="18" rx="9" stroke="#1a1a2e" stroke-width="3" fill="#fde8d0" transform="rotate(15 30 92)"/>
+          <!-- right arm -->
+          <rect x="134" y="92" width="36" height="18" rx="9" stroke="#1a1a2e" stroke-width="3" fill="#fde8d0" transform="rotate(-15 170 92)"/>
+          <!-- left leg -->
+          <rect x="68" y="200" width="28" height="90" rx="14" stroke="#1a1a2e" stroke-width="3" fill="#fde8d0"/>
+          <!-- right leg -->
+          <rect x="104" y="200" width="28" height="90" rx="14" stroke="#1a1a2e" stroke-width="3" fill="#fde8d0"/>
+          <!-- left foot -->
+          <ellipse cx="82" cy="296" rx="18" ry="10" stroke="#1a1a2e" stroke-width="3" fill="#fde8d0"/>
+          <!-- right foot -->
+          <ellipse cx="118" cy="296" rx="18" ry="10" stroke="#1a1a2e" stroke-width="3" fill="#fde8d0"/>
+          <!-- face: eyes -->
+          <circle cx="88" cy="48" r="4" fill="#1a1a2e"/>
+          <circle cx="112" cy="48" r="4" fill="#1a1a2e"/>
+          <!-- face: angry brows -->
+          <path d="M82 38 Q88 34 94 38" stroke="#1a1a2e" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+          <path d="M106 38 Q112 34 118 38" stroke="#1a1a2e" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+          <!-- face: mouth -->
+          <path d="M90 64 Q100 58 110 64" stroke="#1a1a2e" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+          <!-- heart symbol -->
+          <path d="M95 130 C95 125 88 120 85 125 C82 130 85 138 100 148 C115 138 118 130 115 125 C112 120 105 125 105 130 C105 125 100 122 100 130Z" fill="rgba(230,57,70,0.3)" stroke="var(--red)" stroke-width="1.5"/>
+          <!-- tummy area -->
+          <ellipse cx="100" cy="168" rx="22" ry="14" fill="rgba(249,199,79,0.25)" stroke="rgba(249,199,79,0.6)" stroke-width="1.5" stroke-dasharray="4 2"/>
+        </svg>
+
+        <button class="body-tag-btn" data-part="face" onclick="toggleBody(this)">😤 My face feels hot</button>
+        <button class="body-tag-btn" data-part="ears" onclick="toggleBody(this)">👂 My ears feel hot</button>
+        <button class="body-tag-btn" data-part="fists" onclick="toggleBody(this)">✊ My fists are clenched</button>
+        <button class="body-tag-btn" data-part="stomp" onclick="toggleBody(this)">👣 I feel like stomping</button>
+        <button class="body-tag-btn" data-part="thoughts" onclick="toggleBody(this)">💭 My thoughts go fast</button>
+        <button class="body-tag-btn" data-part="heart" onclick="toggleBody(this)">💓 My heart beats fast</button>
+        <button class="body-tag-btn" data-part="tummy" onclick="toggleBody(this)">🤢 My tummy feels tight</button>
+        <button class="body-tag-btn" data-part="legs" onclick="toggleBody(this)">🦵 My legs feel shaky</button>
+      </div>
+    </div>
+
+    <div class="quote-block q-yellow">When I feel angry, I notice it in my body. That's okay!</div>
+
+    <div class="card">
+      <span class="field-label">I also notice in my body…</span>
+      <textarea id="bm_other" rows="3" placeholder="Write or draw anything else you feel..." oninput="sv('bm_other',this.value)"></textarea>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== STOP THINK CHOOSE ==================== -->
+<div id="stc" class="page">
+  <div class="page-inner">
+    <div class="page-tag">Page 4 · Strategy</div>
+    <div class="page-title">🛑 Stop · Think · Choose</div>
+    <div class="page-sub">Use these 3 steps before you react.</div>
+    <div class="divider"></div>
+
+    <div class="stc-card stop">
+      <div class="stc-header">
+        <div class="stc-icon" style="background:rgba(230,57,70,0.12)">🛑</div>
+        <div class="stc-name">STOP</div>
+      </div>
+      <div class="stc-desc">Take one big breath before doing anything.</div>
+      <div class="stc-hint">Put your hand on your tummy and feel it go up… and down.</div>
+      <input type="text" id="stc_stop" placeholder="I will…" oninput="sv('stc_stop',this.value)">
+    </div>
+
+    <div class="stc-card think">
+      <div class="stc-header">
+        <div class="stc-icon" style="background:rgba(58,134,255,0.12)">🧠</div>
+        <div class="stc-name">THINK</div>
+      </div>
+      <div class="stc-desc">What do I really want to happen?</div>
+      <div class="stc-hint">Will my reaction make things better or worse?</div>
+      <input type="text" id="stc_think" placeholder="I think…" oninput="sv('stc_think',this.value)">
+    </div>
+
+    <div class="stc-card choose">
+      <div class="stc-header">
+        <div class="stc-icon" style="background:rgba(46,196,182,0.12)">✅</div>
+        <div class="stc-name">CHOOSE</div>
+      </div>
+      <div class="stc-desc">Choose the best action, not the easiest one.</div>
+      <div class="stc-hint">You are in charge of your choices, not your feelings.</div>
+      <input type="text" id="stc_choose" placeholder="I choose to…" oninput="sv('stc_choose',this.value)">
+    </div>
+
+    <div class="hand" style="color:var(--red)">I CAN PAUSE BEFORE I REACT.</div>
+
+    <div class="stc-practice">
+      <div class="stc-practice-title">⚡ Practice: Someone calls you a mean name. What do you do?</div>
+      <div class="stc-row"><label>STOP:</label><input type="text" id="pr_stop" placeholder="I will…" oninput="sv('pr_stop',this.value)"></div>
+      <div class="stc-row"><label>THINK:</label><input type="text" id="pr_think" placeholder="I think…" oninput="sv('pr_think',this.value)"></div>
+      <div class="stc-row"><label>CHOOSE:</label><input type="text" id="pr_choose" placeholder="I choose to…" oninput="sv('pr_choose',this.value)"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== TOOLBOX ==================== -->
+<div id="toolbox" class="page">
+  <div class="page-inner">
+    <div class="page-tag">Page 5 · Calm-Down Tools</div>
+    <div class="page-title">🧰 My Calm-Down Toolbox</div>
+    <div class="page-sub">Tap the tools you want to try! When anger rises, open your toolbox.</div>
+    <div class="divider"></div>
+
+    <div class="tools-grid" id="toolsGrid">
+      <div class="tool-card" data-tool="breathing" onclick="toggleTool(this)">
+        <div class="tool-emoji">🌬️</div>
+        <div class="tool-name">Box Breathing</div>
+        <div class="tool-desc">In 4 — Hold 4 — Out 4 — Hold 4. Repeat 3 times.</div>
+      </div>
+      <div class="tool-card" data-tool="walk" onclick="toggleTool(this)">
+        <div class="tool-emoji">🚶</div>
+        <div class="tool-name">Walk Away</div>
+        <div class="tool-desc">Leave the situation. Come back when you feel calm.</div>
+      </div>
+      <div class="tool-card" data-tool="water" onclick="toggleTool(this)">
+        <div class="tool-emoji">💧</div>
+        <div class="tool-name">Cold Water</div>
+        <div class="tool-desc">Splash your face or hold something cold in your hands.</div>
+      </div>
+      <div class="tool-card" data-tool="music" onclick="toggleTool(this)">
+        <div class="tool-emoji">🎵</div>
+        <div class="tool-name">Music / Humming</div>
+        <div class="tool-desc">Hum a tune or listen to your favorite song.</div>
+      </div>
+      <div class="tool-card" data-tool="draw" onclick="toggleTool(this)">
+        <div class="tool-emoji">✏️</div>
+        <div class="tool-name">Draw It Out</div>
+        <div class="tool-desc">Draw your feelings on paper then rip it up!</div>
+      </div>
+      <div class="tool-card" data-tool="hug" onclick="toggleTool(this)">
+        <div class="tool-emoji">🤗</div>
+        <div class="tool-name">Squeeze Hug</div>
+        <div class="tool-desc">Hug a pillow tight for 10 seconds.</div>
+      </div>
+      <div class="tool-card" data-tool="count" onclick="toggleTool(this)">
+        <div class="tool-emoji">⏳</div>
+        <div class="tool-name">Count Backwards</div>
+        <div class="tool-desc">100… 97… 94… 91… slow and focused.</div>
+      </div>
+      <div class="tool-card" data-tool="lion" onclick="toggleTool(this)">
+        <div class="tool-emoji">🦁</div>
+        <div class="tool-name">Lion Breath</div>
+        <div class="tool-desc">Scrunch your face then ROAR out all the air!</div>
+      </div>
+    </div>
+
+    <div class="toolbox-fav">
+      <label>⭐ My favorite calm-down tools are:</label>
+      <div class="toolbox-fav-selected" id="toolFavs">Tap tools above to select your favorites!</div>
+    </div>
+
+    <div class="quote-block q-teal section-gap">Try different tools to see what works best for you!</div>
+  </div>
+</div>
+
+<!-- ==================== JOURNAL ==================== -->
+<div id="journal" class="page">
+  <div class="page-inner">
+    <div class="page-tag">Page 6 · Reflection Journal</div>
+    <div class="page-title">📓 My Anger Reflection</div>
+    <div class="page-sub">Write or draw what happened. Letting it out helps.</div>
+    <div class="divider"></div>
+
+    <div class="journal-field jf-purple">
+      <span class="jf-label">What happened?</span>
+      <textarea id="j_what" rows="3" placeholder="Write or draw what happened..." oninput="sv('j_what',this.value)"></textarea>
+    </div>
+    <div class="journal-field jf-red">
+      <span class="jf-label">How did I feel?</span>
+      <div class="feeling-chips" id="feelingChips">
+        <span class="feeling-chip" onclick="toggleChip(this,'fc_angry')">😡 Angry</span>
+        <span class="feeling-chip" onclick="toggleChip(this,'fc_sad')">😢 Sad</span>
+        <span class="feeling-chip" onclick="toggleChip(this,'fc_scared')">😨 Scared</span>
+        <span class="feeling-chip" onclick="toggleChip(this,'fc_hurt')">💔 Hurt</span>
+        <span class="feeling-chip" onclick="toggleChip(this,'fc_frus')">😤 Frustrated</span>
+        <span class="feeling-chip" onclick="toggleChip(this,'fc_emb')">😳 Embarrassed</span>
+      </div>
+      <textarea id="j_feel" class="sm" rows="2" placeholder="Or write your own feelings…" oninput="sv('j_feel',this.value)" style="margin-top:10px"></textarea>
+    </div>
+    <div class="journal-field jf-orange">
+      <span class="jf-label">What did I do?</span>
+      <textarea id="j_did" rows="3" placeholder="What was my reaction?" oninput="sv('j_did',this.value)"></textarea>
+    </div>
+    <div class="journal-field jf-teal">
+      <span class="jf-label">Did it help? Why or why not?</span>
+      <textarea id="j_help" rows="3" placeholder="Did my reaction make things better or worse?" oninput="sv('j_help',this.value)"></textarea>
+    </div>
+    <div class="journal-field jf-green">
+      <span class="jf-label">What could I do differently next time?</span>
+      <textarea id="j_next" rows="3" placeholder="My better plan for next time…" oninput="sv('j_next',this.value)"></textarea>
+    </div>
+
+    <div class="card section-gap">
+      <span class="field-label">After writing, I feel:</span>
+      <div class="after-chips">
+        <div class="after-chip ac-calm" onclick="selectAfter(this,'af_calm')">😊 Calm</div>
+        <div class="after-chip ac-same" onclick="selectAfter(this,'af_same')">😐 The same</div>
+        <div class="after-chip ac-better" onclick="selectAfter(this,'af_better')">😌 Better</div>
+        <div class="after-chip ac-upset" onclick="selectAfter(this,'af_upset')">😟 Still upset</div>
+      </div>
+    </div>
+
+    <div class="hand" style="color:var(--purple)">Writing helps me understand my feelings.</div>
+  </div>
+</div>
+
+<!-- ==================== SCENARIOS ==================== -->
+<div id="scenarios" class="page">
+  <div class="page-inner">
+    <div class="page-tag">Page 7 · Problem-Solving</div>
+    <div class="page-title">🎯 Problem-Solving Scenarios</div>
+    <div class="page-sub">Read each situation and choose the best reaction. Then check your answer!</div>
+    <div class="divider"></div>
+
+    <!-- Scenario 1 -->
+    <div class="scenario-block">
+      <div class="scenario-title">🎮 Your friend won't let you play their game.</div>
+      <div class="scenario-options">
+        <div class="scen-opt" data-best="false" onclick="pickScen(this,1)">
+          <div class="so-circle"></div>
+          <div class="so-text">Walk away feeling angry</div>
+        </div>
+        <div class="scen-opt" data-best="true" onclick="pickScen(this,1)">
+          <div class="so-circle"></div>
+          <div class="so-text">Ask to take turns</div>
+        </div>
+        <div class="scen-opt" data-best="false" onclick="pickScen(this,1)">
+          <div class="so-circle"></div>
+          <div class="so-text">Cry and give up</div>
+        </div>
+      </div>
+      <div class="scen-feedback" id="scen-fb1"></div>
+    </div>
+
+    <!-- Scenario 2 -->
+    <div class="scenario-block">
+      <div class="scenario-title">📝 You got a bad grade on your test.</div>
+      <div class="scenario-options">
+        <div class="scen-opt" data-best="false" onclick="pickScen(this,2)">
+          <div class="so-circle"></div>
+          <div class="so-text">Rip up the paper</div>
+        </div>
+        <div class="scen-opt" data-best="true" onclick="pickScen(this,2)">
+          <div class="so-circle"></div>
+          <div class="so-text">Ask for help next time</div>
+        </div>
+        <div class="scen-opt" data-best="false" onclick="pickScen(this,2)">
+          <div class="so-circle"></div>
+          <div class="so-text">Say "I'm not good at this" and give up</div>
+        </div>
+      </div>
+      <div class="scen-feedback" id="scen-fb2"></div>
+    </div>
+
+    <!-- Scenario 3 -->
+    <div class="scenario-block">
+      <div class="scenario-title">🚶 Someone cut in front of you in the line.</div>
+      <div class="scenario-options">
+        <div class="scen-opt" data-best="false" onclick="pickScen(this,3)">
+          <div class="so-circle"></div>
+          <div class="so-text">Push them back</div>
+        </div>
+        <div class="scen-opt" data-best="true" onclick="pickScen(this,3)">
+          <div class="so-circle"></div>
+          <div class="so-text">Say "I was here first" calmly</div>
+        </div>
+        <div class="scen-opt" data-best="false" onclick="pickScen(this,3)">
+          <div class="so-circle"></div>
+          <div class="so-text">Shout at them</div>
+        </div>
+      </div>
+      <div class="scen-feedback" id="scen-fb3"></div>
+    </div>
+
+    <div class="hand" style="color:var(--red)">There is always more than one way to react!</div>
+
+    <div class="my-scenario">
+      <span class="field-label">My own tricky situation:</span>
+      <textarea id="sc_own" rows="3" placeholder="Write your own situation here…" oninput="sv('sc_own',this.value)"></textarea>
+      <span class="field-label fl-teal" style="margin-top:12px">My best choice would be:</span>
+      <textarea id="sc_choice" class="sm" rows="2" placeholder="..." oninput="sv('sc_choice',this.value)"></textarea>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== TRACKER ==================== -->
+<div id="tracker" class="page">
+  <div class="page-inner">
+    <div class="page-tag">Page 8 · Weekly Tracker</div>
+    <div class="page-title">📊 My Weekly Anger Tracker</div>
+    <div class="page-sub">Track your feelings each day — you're getting better!</div>
+    <div class="divider"></div>
+
+    <div style="overflow-x:auto;-webkit-overflow-scrolling:touch;margin-bottom:14px">
+      <div style="min-width:480px">
+        <table class="tracker-grid">
+          <thead>
+            <tr>
+              <th class="row-header" style="min-width:110px"></th>
+              <th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th><th>Sat</th><th>Sun</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="row-label">😤 Anger Level (1–5)</td>
+              <td id="al_mon_td"></td><td id="al_tue_td"></td><td id="al_wed_td"></td>
+              <td id="al_thu_td"></td><td id="al_fri_td"></td><td id="al_sat_td"></td><td id="al_sun_td"></td>
+            </tr>
+            <tr>
+              <td class="row-label">⚡ What triggered it?</td>
+              <td><input type="text" id="tr_mon1" oninput="sv('tr_mon1',this.value)" placeholder="..."></td>
+              <td><input type="text" id="tr_tue1" oninput="sv('tr_tue1',this.value)" placeholder="..."></td>
+              <td><input type="text" id="tr_wed1" oninput="sv('tr_wed1',this.value)" placeholder="..."></td>
+              <td><input type="text" id="tr_thu1" oninput="sv('tr_thu1',this.value)" placeholder="..."></td>
+              <td><input type="text" id="tr_fri1" oninput="sv('tr_fri1',this.value)" placeholder="..."></td>
+              <td><input type="text" id="tr_sat1" oninput="sv('tr_sat1',this.value)" placeholder="..."></td>
+              <td><input type="text" id="tr_sun1" oninput="sv('tr_sun1',this.value)" placeholder="..."></td>
+            </tr>
+            <tr>
+              <td class="row-label">🧰 Tool I used</td>
+              <td><input type="text" id="tr_mon2" oninput="sv('tr_mon2',this.value)" placeholder="..."></td>
+              <td><input type="text" id="tr_tue2" oninput="sv('tr_tue2',this.value)" placeholder="..."></td>
+              <td><input type="text" id="tr_wed2" oninput="sv('tr_wed2',this.value)" placeholder="..."></td>
+              <td><input type="text" id="tr_thu2" oninput="sv('tr_thu2',this.value)" placeholder="..."></td>
+              <td><input type="text" id="tr_fri2" oninput="sv('tr_fri2',this.value)" placeholder="..."></td>
+              <td><input type="text" id="tr_sat2" oninput="sv('tr_sat2',this.value)" placeholder="..."></td>
+              <td><input type="text" id="tr_sun2" oninput="sv('tr_sun2',this.value)" placeholder="..."></td>
+            </tr>
+            <tr>
+              <td class="row-label">✅ Did it help?</td>
+              <td><div class="yes-no" id="yn_mon" onclick="toggleYN(this,'yn_mon')">?</div></td>
+              <td><div class="yes-no" id="yn_tue" onclick="toggleYN(this,'yn_tue')">?</div></td>
+              <td><div class="yes-no" id="yn_wed" onclick="toggleYN(this,'yn_wed')">?</div></td>
+              <td><div class="yes-no" id="yn_thu" onclick="toggleYN(this,'yn_thu')">?</div></td>
+              <td><div class="yes-no" id="yn_fri" onclick="toggleYN(this,'yn_fri')">?</div></td>
+              <td><div class="yes-no" id="yn_sat" onclick="toggleYN(this,'yn_sat')">?</div></td>
+              <td><div class="yes-no" id="yn_sun" onclick="toggleYN(this,'yn_sun')">?</div></td>
+            </tr>
+            <tr>
+              <td class="row-label">😌 How after?</td>
+              <td><input type="text" id="tr_mon3" oninput="sv('tr_mon3',this.value)" placeholder="..."></td>
+              <td><input type="text" id="tr_tue3" oninput="sv('tr_tue3',this.value)" placeholder="..."></td>
+              <td><input type="text" id="tr_wed3" oninput="sv('tr_wed3',this.value)" placeholder="..."></td>
+              <td><input type="text" id="tr_thu3" oninput="sv('tr_thu3',this.value)" placeholder="..."></td>
+              <td><input type="text" id="tr_fri3" oninput="sv('tr_fri3',this.value)" placeholder="..."></td>
+              <td><input type="text" id="tr_sat3" oninput="sv('tr_sat3',this.value)" placeholder="..."></td>
+              <td><input type="text" id="tr_sun3" oninput="sv('tr_sun3',this.value)" placeholder="..."></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="hand" style="color:var(--teal)">I am learning to manage my anger every day.</div>
+
+    <div class="tracker-reflection">
+      <div class="tr-row">
+        <span class="field-label" style="color:#9a7000">My angriest day this week:</span>
+        <input type="text" id="tr_worst" placeholder="..." oninput="sv('tr_worst',this.value)">
+      </div>
+      <div class="tr-row">
+        <span class="field-label" style="color:#9a7000">The tool that helped me the most:</span>
+        <input type="text" id="tr_besttool" placeholder="..." oninput="sv('tr_besttool',this.value)">
+      </div>
+      <div class="tr-row">
+        <span class="field-label" style="color:#9a7000">This week, I learned:</span>
+        <input type="text" id="tr_learned" placeholder="..." oninput="sv('tr_learned',this.value)">
+      </div>
+      <div class="tr-row">
+        <span class="field-label" style="color:#9a7000">I'm most proud of:</span>
+        <input type="text" id="tr_proud" placeholder="..." oninput="sv('tr_proud',this.value)">
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== BADGES ==================== -->
+<div id="badges" class="page">
+  <div class="page-inner">
+    <div class="page-tag">Page 9 · Reward Badges</div>
+    <div class="page-title">🏅 My Calm Champion Badges</div>
+    <div class="page-sub">Earn a badge every time you use a calm-down tool!</div>
+    <div class="divider"></div>
+
+    <div class="badge-earn-hint" id="badgeHint">
+      🌟 Complete activities to unlock your badges!<br>
+      <span id="badgeCount" style="font-size:0.9rem">0 / 6 badges earned</span>
+    </div>
+
+    <div class="badge-progress card">
+      <span class="field-label" style="color:var(--orange)">Progress</span>
+      <div class="badge-progress-bar-wrap">
+        <div class="badge-progress-bar" id="badgeBar" style="width:0%"></div>
+      </div>
+      <div class="badge-progress-label" id="badgeProgressLabel">Keep going — you can do it!</div>
+    </div>
+
+    <div class="badges-grid" id="badgesGrid">
+      <!-- Built by JS -->
+    </div>
+
+    <div class="quote-block q-ink">🎉 Every time you use a calm-down tool, you earn a badge!<br>Tap "I earned this!" below each one.</div>
+  </div>
+</div>
+
+<!-- BOTTOM BAR -->
+<div class="bottom-bar">
+  <button class="bar-btn" id="prevBtn" onclick="prevPage()">← Back</button>
+  <span class="bar-progress" id="barProg">1 / 9</span>
+  <button class="bar-btn" id="nextBtn" onclick="nextPage()">Next →</button>
+</div>
+
+<script>
+// ── PAGES ──
+const PAGES = [
+  { id:'cover',    label:'Cover',             icon:'😤' },
+  { id:'thermo',   label:'Anger Thermometer', icon:'🌡️' },
+  { id:'body-map', label:'Body Awareness',    icon:'🧍' },
+  { id:'stc',      label:'Stop, Think, Choose',icon:'🛑' },
+  { id:'toolbox',  label:'Calm-Down Toolbox', icon:'🧰' },
+  { id:'journal',  label:'Reflection Journal',icon:'📓' },
+  { id:'scenarios',label:'Problem-Solving',   icon:'🎯' },
+  { id:'tracker',  label:'Weekly Tracker',    icon:'📊' },
+  { id:'badges',   label:'My Badges',         icon:'🏅' },
+];
+
+let cur = 0;
+
+function goTo(idOrIdx) {
+  const idx = typeof idOrIdx === 'number' ? idOrIdx : PAGES.findIndex(p => p.id === idOrIdx);
+  if (idx < 0) return;
+  PAGES.forEach((p,i) => document.getElementById(p.id)?.classList.toggle('active', i === idx));
+  cur = idx;
+  document.getElementById('navTitle').textContent = PAGES[idx].label;
+  document.getElementById('navBadge').textContent = `${idx+1}/${PAGES.length}`;
+  document.getElementById('barProg').textContent = `${idx+1} / ${PAGES.length}`;
+  document.getElementById('prevBtn').disabled = idx === 0;
+  document.getElementById('nextBtn').disabled = idx === PAGES.length - 1;
+  buildDrawer();
+  closeDrawer();
+  window.scrollTo({ top:0, behavior:'instant' });
+  if (idx === PAGES.length - 1) updateBadges();
+}
+function nextPage() { goTo(cur+1); }
+function prevPage() { goTo(cur-1); }
+
+// DRAWER
+function buildDrawer() {
+  const list = document.getElementById('drawerList');
+  list.innerHTML = '';
+  PAGES.forEach((p,i) => {
+    const btn = document.createElement('button');
+    btn.className = 'drawer-item' + (i === cur ? ' active' : '');
+    btn.innerHTML = `<div class="drawer-item-num">${i+1}</div><span class="drawer-item-icon">${p.icon}</span>${p.label}`;
+    btn.onclick = () => goTo(i);
+    list.appendChild(btn);
+  });
+}
+function toggleDrawer() {
+  document.getElementById('drawer').classList.toggle('open');
+  document.getElementById('overlay').classList.toggle('open');
+}
+function closeDrawer() {
+  document.getElementById('drawer').classList.remove('open');
+  document.getElementById('overlay').classList.remove('open');
+}
+buildDrawer();
+
+// ── STORAGE ──
+let saveT;
+function sv(key, val) {
+  try { localStorage.setItem('ak_'+key, val); } catch(e) {}
+  clearTimeout(saveT);
+  const t = document.getElementById('toast');
+  t.classList.add('show');
+  saveT = setTimeout(() => t.classList.remove('show'), 1600);
+}
+function ld(key) { try { return localStorage.getItem('ak_'+key) || ''; } catch(e) { return ''; } }
+function restoreAll() {
+  document.querySelectorAll('textarea[id], input[type="text"][id]').forEach(el => {
+    const v = ld(el.id); if (v) el.value = v;
+  });
+}
+
+// ── THERMOMETER ──
+const thermoMessages = {
+  explosive: { msg:'💥 This is a BIG feeling. Step away and use a calm-down tool RIGHT NOW.', bg:'rgba(139,0,0,0.1)', color:'#8b0000' },
+  vangry:    { msg:'😡 You\'re very angry. Take 3 deep breaths before doing anything.', bg:'rgba(230,57,70,0.1)', color:'var(--red)' },
+  angry:     { msg:'😠 You\'re angry. Use your toolbox — try box breathing or walk away!', bg:'rgba(244,162,97,0.15)', color:'#c4500a' },
+  upset:     { msg:'😟 You\'re upset. Try a hug or some quiet time to feel better.', bg:'rgba(249,199,79,0.15)', color:'#9a7000' },
+  bothered:  { msg:'😕 Something is bothering you. It\'s okay — talk about it when you\'re ready.', bg:'rgba(87,204,153,0.12)', color:'#2d7a55' },
+  calm:      { msg:'😊 You\'re calm! Great job. Remember this feeling for later.', bg:'rgba(46,196,182,0.12)', color:'#1a8a82' },
+};
+
+function selectThermo(el) {
+  document.querySelectorAll('.thermo-level').forEach(l => l.classList.remove('selected'));
+  el.classList.add('selected');
+  const level = el.dataset.level;
+  sv('thermo_level', level);
+  const m = thermoMessages[level];
+  const res = document.getElementById('thermoResult');
+  res.textContent = m.msg;
+  res.style.background = m.bg;
+  res.style.color = m.color;
+  res.style.borderColor = 'transparent';
+  res.classList.add('show');
+  document.getElementById('thermoFields').classList.add('show');
+  unlockBadge('badge_stopped');
+}
+function restoreThermo() {
+  const v = ld('thermo_level');
+  if (v) {
+    const el = document.querySelector(`[data-level="${v}"]`);
+    if (el) selectThermo(el);
+  }
+}
+
+// ── BODY MAP ──
+const bodyParts = {};
+function toggleBody(btn) {
+  const part = btn.dataset.part;
+  btn.classList.toggle('on');
+  bodyParts[part] = btn.classList.contains('on');
+  sv('body_'+part, bodyParts[part] ? '1' : '0');
+  const selected = Object.entries(bodyParts).filter(([,v]) => v).map(([k]) => k);
+  const labels = {
+    face:'My face feels hot', ears:'My ears feel hot',
+    fists:'My fists are clenched', stomp:'I feel like stomping',
+    thoughts:'My thoughts go fast', heart:'My heart beats fast',
+    tummy:'My tummy feels tight', legs:'My legs feel shaky'
+  };
+  document.getElementById('bodyLabel').textContent =
+    selected.length ? selected.map(s => labels[s]).join(' · ') : 'Tap a label to select it 👇';
+}
+function restoreBodyMap() {
+  document.querySelectorAll('.body-tag-btn').forEach(btn => {
+    if (ld('body_'+btn.dataset.part) === '1') { btn.classList.add('on'); bodyParts[btn.dataset.part] = true; }
+  });
+  const selected = Object.entries(bodyParts).filter(([,v]) => v).map(([k]) => k);
+  const labels = { face:'My face feels hot', ears:'My ears feel hot', fists:'My fists are clenched', stomp:'I feel like stomping', thoughts:'My thoughts go fast', heart:'My heart beats fast', tummy:'My tummy feels tight', legs:'My legs feel shaky' };
+  if (selected.length) document.getElementById('bodyLabel').textContent = selected.map(s => labels[s]).join(' · ');
+}
+
+// ── TOOLBOX ──
+const selectedTools = new Set();
+function toggleTool(card) {
+  const tool = card.dataset.tool;
+  card.classList.toggle('on');
+  if (card.classList.contains('on')) selectedTools.add(tool); else selectedTools.delete(tool);
+  sv('tools', JSON.stringify([...selectedTools]));
+  updateToolFavs();
+  if (selectedTools.size > 0) unlockBadge('badge_breathing');
+}
+function updateToolFavs() {
+  const names = { breathing:'Box Breathing', walk:'Walk Away', water:'Cold Water', music:'Music/Humming', draw:'Draw It Out', hug:'Squeeze Hug', count:'Count Backwards', lion:'Lion Breath' };
+  const favs = [...selectedTools].map(t => names[t]).filter(Boolean);
+  document.getElementById('toolFavs').textContent = favs.length ? '⭐ ' + favs.join(' · ') : 'Tap tools above to select your favorites!';
+}
+function restoreTools() {
+  try {
+    const v = ld('tools');
+    if (!v) return;
+    JSON.parse(v).forEach(t => { selectedTools.add(t); document.querySelector(`[data-tool="${t}"]`)?.classList.add('on'); });
+    updateToolFavs();
+  } catch(e) {}
+}
+
+// ── JOURNAL CHIPS ──
+function toggleChip(el, key) {
+  el.classList.toggle('on');
+  const sel = [...document.querySelectorAll('#feelingChips .feeling-chip.on')].map(e => e.textContent);
+  sv(key, sel.join(','));
+  if (sel.length > 0) unlockBadge('badge_iDidIt');
+}
+function selectAfter(el, key) {
+  document.querySelectorAll('.after-chip').forEach(c => c.classList.remove('on'));
+  el.classList.toggle('on');
+  sv(key, el.textContent);
+}
+
+// ── SCENARIOS ──
+function pickScen(opt, num) {
+  const block = opt.closest('.scenario-block');
+  block.querySelectorAll('.scen-opt').forEach(o => o.classList.remove('chosen','best'));
+  opt.classList.add('chosen');
+  const isBest = opt.dataset.best === 'true';
+  if (isBest) opt.classList.add('best');
+  sv(`scen_${num}`, opt.querySelector('.so-text').textContent);
+  const fb = document.getElementById(`scen-fb${num}`);
+  if (isBest) {
+    fb.textContent = '🎉 Great choice! That\'s the best reaction!';
+    fb.className = 'scen-feedback show good';
+    unlockBadge('badge_greatChoice');
+  } else {
+    fb.textContent = '💡 Hmm, try again! There\'s a better choice here.';
+    fb.className = 'scen-feedback show try';
+  }
+}
+
+// ── TRACKER ANGER LEVEL ──
+const DAYS = ['mon','tue','wed','thu','fri','sat','sun'];
+function buildTrackerLevels() {
+  DAYS.forEach(day => {
+    const td = document.getElementById(`al_${day}_td`);
+    if (!td) return;
+    let cur = parseInt(ld(`al_${day}`) || '0');
+    const btn = document.createElement('div');
+    btn.className = 'anger-select';
+    btn.textContent = cur || '?';
+    if (cur) btn.className = `anger-select l${cur}`;
+    btn.onclick = () => {
+      cur = cur >= 5 ? 0 : cur + 1;
+      btn.textContent = cur || '?';
+      btn.className = cur ? `anger-select l${cur}` : 'anger-select';
+      sv(`al_${day}`, cur.toString());
+    };
+    td.appendChild(btn);
+  });
+}
+
+function toggleYN(el, key) {
+  const states = ['?', '✓', '✗'];
+  const cls = ['', 'yes', 'no'];
+  let i = states.indexOf(el.textContent);
+  i = (i + 1) % 3;
+  el.textContent = states[i];
+  el.className = 'yes-no' + (cls[i] ? ' ' + cls[i] : '');
+  sv(key, states[i]);
+  if (states[i] === '✓') unlockBadge('badge_thinkFirst');
+}
+
+// ── BADGES ──
+const BADGES_DEF = [
+  { id:'badge_champion', name:'Calm Champion!', emoji:'🏆', color:'#f9c74f', ribbon:'#e63946', desc:'Complete all activities' },
+  { id:'badge_iDidIt',   name:'I Did It! I Stopped!', emoji:'✅', color:'#57cc99', ribbon:'#2d7a55', desc:'Write in your journal' },
+  { id:'badge_breathing',name:'Breathing Hero!', emoji:'💨', color:'#2ec4b6', ribbon:'#9b5de5', desc:'Select a calm-down tool' },
+  { id:'badge_thinkFirst',name:'Think First!',   emoji:'🧠', color:'#f4a261', ribbon:'#c4500a', desc:'Use the weekly tracker' },
+  { id:'badge_greatChoice',name:'Great Choice!', emoji:'⭐', color:'#3a86ff', ribbon:'#2ec4b6', desc:'Pick the best answer in scenarios' },
+  { id:'badge_stopped',  name:'Anger Tamer!',    emoji:'🦁', color:'#ff6b9d', ribbon:'#9b5de5', desc:'Use the thermometer' },
+];
+
+function unlockBadge(badgeId) {
+  sv(badgeId, '1');
+  checkChampion();
+  if (cur === PAGES.length - 1) updateBadges();
+}
+
+function checkChampion() {
+  const all = BADGES_DEF.slice(1).every(b => ld(b.id) === '1');
+  if (all) sv('badge_champion', '1');
+}
+
+function updateBadges() {
+  const grid = document.getElementById('badgesGrid');
+  grid.innerHTML = '';
+  let earned = 0;
+  BADGES_DEF.forEach(b => {
+    const isEarned = ld(b.id) === '1';
+    if (isEarned) earned++;
+    const card = document.createElement('div');
+    card.className = 'badge-card' + (isEarned ? ' earned' : ' locked');
+    card.innerHTML = `
+      <div class="badge-star">⭐</div>
+      <div class="badge-medal" style="background:rgba(${hexToRgb(b.color)},0.2);border-color:${b.color}">${b.emoji}</div>
+      <div class="badge-ribbon" style="border-top:14px solid ${b.ribbon}"></div>
+      <div class="badge-name">${b.name}</div>
+      ${isEarned ? '' : `<div class="badge-lock">🔒 ${b.desc}</div>`}
+      ${!isEarned ? `<button onclick="manualUnlock('${b.id}')" style="margin-top:8px;background:var(--yellow);border:none;border-radius:100px;padding:5px 12px;font-size:0.72rem;font-weight:800;cursor:pointer;font-family:Nunito,sans-serif">I earned this! ⭐</button>` : '<div style="margin-top:8px;font-size:0.78rem;font-weight:800;color:var(--teal)">✓ Earned!</div>'}
+    `;
+    grid.appendChild(card);
+  });
+  document.getElementById('badgeCount').textContent = `${earned} / ${BADGES_DEF.length} badges earned`;
+  document.getElementById('badgeBar').style.width = `${(earned/BADGES_DEF.length)*100}%`;
+  document.getElementById('badgeProgressLabel').textContent =
+    earned === BADGES_DEF.length ? '🎉 All badges unlocked! You\'re a Calm Champion!' :
+    earned >= 3 ? '⭐ Great progress! Keep going!' : 'Keep using your calm-down tools!';
+  checkChampion();
+}
+
+function manualUnlock(id) {
+  sv(id, '1');
+  updateBadges();
+}
+
+function hexToRgb(hex) {
+  if (hex.startsWith('#')) {
+    const r = parseInt(hex.slice(1,3),16), g = parseInt(hex.slice(3,5),16), b = parseInt(hex.slice(5,7),16);
+    return `${r},${g},${b}`;
+  }
+  return '100,100,100';
+}
+
+// ── PWA ──
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+}
+let deferredPrompt;
+window.addEventListener('beforeinstallprompt', e => {
+  e.preventDefault(); deferredPrompt = e;
+  if (!localStorage.getItem('install_dismissed')) document.getElementById('installBanner').classList.add('show');
+});
+document.getElementById('installBtn').addEventListener('click', () => {
+  if (!deferredPrompt) return;
+  deferredPrompt.prompt();
+  deferredPrompt.userChoice.then(() => { deferredPrompt = null; document.getElementById('installBanner').classList.remove('show'); });
+});
+function dismissInstall() { document.getElementById('installBanner').classList.remove('show'); localStorage.setItem('install_dismissed','1'); }
+
+// ── INIT ──
+restoreAll();
+restoreThermo();
+restoreBodyMap();
+restoreTools();
+buildTrackerLevels();
+updateBadges();
+goTo(0);
+</script>
+</body>
+</html>

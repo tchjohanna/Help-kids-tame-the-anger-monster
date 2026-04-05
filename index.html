@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kids Anger Management Pack — Printable Workbook for Children</title>
+<meta name="description" content="A printable & interactive anger management workbook for kids. Anger thermometer, calm-down tools, reflection journal, weekly tracker, and reward badges.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Fredoka+One&display=swap" rel="stylesheet">
+<style>
+:root {
+  --red: #e63946;
+  --orange: #f4a261;
+  --yellow: #f9c74f;
+  --teal: #2ec4b6;
+  --green: #57cc99;
+  --purple: #9b5de5;
+  --blue: #3a86ff;
+  --pink: #ff6b9d;
+  --ink: #1a1a2e;
+  --ink-soft: #3d3a55;
+  --muted: #7a7590;
+  --bg: #fffdf9;
+  --paper: #ffffff;
+  --shadow: 0 4px 24px rgba(26,26,46,0.10);
+  --shadow-lg: 0 8px 48px rgba(26,26,46,0.14);
+  --r: 20px;
+  --r-lg: 32px;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 16px; }
+body {
+  font-family: 'Nunito', sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* dots bg */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image: radial-gradient(circle, rgba(249,199,79,0.15) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+.wrap { width: min(100% - 40px, 1100px); margin-inline: auto; position: relative; z-index: 1; }
+
+/* NAV */
+nav {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(255,253,249,0.92);
+  backdrop-filter: blur(16px);
+  border-bottom: 2px solid rgba(249,199,79,0.3);
+}
+.nav-inner {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 16px; padding: 14px 0; flex-wrap: wrap;
+}
+.nav-brand {
+  display: flex; align-items: center; gap: 10px;
+  font-family: 'Fredoka One', sans-serif;
+  font-size: 1.15rem; color: var(--red);
+  text-decoration: none;
+}
+.nav-brand-icon {
+  width: 38px; height: 38px;
+  background: linear-gradient(135deg, var(--orange), var(--yellow));
+  border-radius: 12px;
+  display: grid; place-items: center;
+  font-size: 20px; box-shadow: 0 3px 10px rgba(244,162,97,0.4);
+}
+.nav-links {
+  display: flex; align-items: center; gap: 20px; flex-wrap: wrap;
+}
+.nav-links a {
+  font-size: 0.9rem; font-weight: 700;
+  color: var(--ink-soft); text-decoration: none; opacity: 0.85;
+  transition: opacity 0.2s, color 0.2s;
+}
+.nav-links a:hover { opacity: 1; color: var(--red); }
+
+.btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 10px 22px; border-radius: 100px;
+  font-family: 'Nunito', sans-serif;
+  font-weight: 800; font-size: 0.92rem;
+  text-decoration: none; border: none;
+  cursor: pointer; transition: transform 0.2s, box-shadow 0.2s;
+  white-space: nowrap;
+}
+.btn:hover { transform: translateY(-2px); }
+.btn-primary { background: var(--red); color: white; box-shadow: 0 6px 20px rgba(230,57,70,0.35); }
+.btn-primary:hover { box-shadow: 0 10px 28px rgba(230,57,70,0.45); }
+.btn-teal { background: var(--teal); color: white; box-shadow: 0 6px 20px rgba(46,196,182,0.35); }
+.btn-teal:hover { box-shadow: 0 10px 28px rgba(46,196,182,0.45); }
+.btn-yellow { background: var(--yellow); color: var(--ink); box-shadow: 0 6px 20px rgba(249,199,79,0.4); }
+.btn-secondary { background: white; color: var(--ink); border: 2px solid rgba(26,26,46,0.12); box-shadow: var(--shadow); }
+.btn-lg { padding: 15px 32px; font-size: 1rem; }
+
+/* HERO */
+.hero { padding: 72px 0 56px; position: relative; overflow: hidden; }
+.hero-blob {
+  position: absolute; border-radius: 50%;
+  filter: blur(70px); opacity: 0.45; pointer-events: none;
+}
+.hb1 { width: 450px; height: 450px; background: #ffd6dc; top: -100px; right: -80px; }
+.hb2 { width: 350px; height: 350px; background: #c8f7e8; bottom: -80px; left: -60px; }
+.hb3 { width: 200px; height: 200px; background: #fff0b3; top: 30%; left: 20%; }
+
+.hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+
+.hero-eyebrow {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 0.78rem; font-weight: 800;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--red); background: rgba(230,57,70,0.10);
+  padding: 6px 14px; border-radius: 100px; margin-bottom: 18px;
+}
+.hero h1 {
+  font-family: 'Fredoka One', sans-serif;
+  font-size: clamp(2.4rem, 6vw, 4rem);
+  line-height: 1.1; color: var(--ink);
+  margin-bottom: 18px;
+}
+.hero h1 .red { color: var(--red); }
+.hero h1 .teal { color: var(--teal); }
+.hero-lead {
+  font-size: 1.05rem; color: var(--muted);
+  line-height: 1.75; max-width: 46ch; margin-bottom: 28px;
+}
+.hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 20px; }
+.hero-chips {
+  display: flex; gap: 8px; flex-wrap: wrap;
+}
+.hero-chip {
+  background: white; border: 2px solid rgba(26,26,46,0.08);
+  border-radius: 100px; padding: 5px 12px;
+  font-size: 0.78rem; font-weight: 700; color: var(--ink-soft);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+
+/* HERO VISUAL */
+.hero-visual { position: relative; }
+.hero-card {
+  background: white; border-radius: var(--r-lg);
+  padding: 28px; box-shadow: var(--shadow-lg);
+  border: 2px solid rgba(249,199,79,0.3);
+  position: relative; overflow: hidden;
+}
+.hero-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0;
+  height: 5px;
+  background: linear-gradient(90deg, var(--red), var(--orange), var(--yellow), var(--teal), var(--purple));
+}
+.hero-card-title {
+  font-family: 'Fredoka One', sans-serif;
+  font-size: 1.6rem; color: var(--red); margin-bottom: 4px;
+}
+.hero-card-sub { font-size: 0.85rem; color: var(--muted); font-weight: 700; margin-bottom: 20px; }
+
+.thermo-mini { display: flex; flex-direction: column; gap: 8px; }
+.thermo-level {
+  display: flex; align-items: center; gap: 10px;
+  padding: 9px 14px; border-radius: 12px;
+  font-size: 0.82rem; font-weight: 800;
+}
+.tl-dot { width: 14px; height: 14px; border-radius: 50%; flex-shrink: 0; }
+.tl-explosive { background: rgba(139,0,0,0.12); color: #8b0000; }
+.tl-vangry { background: rgba(230,57,70,0.12); color: var(--red); }
+.tl-angry { background: rgba(244,162,97,0.2); color: #c4500a; }
+.tl-upset { background: rgba(249,199,79,0.2); color: #b8860b; }
+.tl-bothered { background: rgba(87,204,153,0.15); color: #2d7a55; }
+.tl-calm { background: rgba(46,196,182,0.15); color: #1a8a82; }
+
+.hero-card-footer {
+  margin-top: 16px; padding-top: 14px;
+  border-top: 2px dashed rgba(249,199,79,0.5);
+  display: flex; justify-content: space-between; align-items: center;
+}
+.hero-pages { font-family: 'Fredoka One', sans-serif; font-size: 1.8rem; color: var(--orange); }
+.hero-pages-lbl { font-size: 0.72rem; font-weight: 700; color: var(--muted); margin-top: -4px; }
+
+/* WAVE DIVIDER */
+.wave { display: block; width: 100%; overflow: hidden; line-height: 0; }
+.wave svg { display: block; }
+
+/* STRIP */
+.strip { background: var(--ink); padding: 18px 0; overflow: hidden; }
+.strip-inner {
+  display: flex; gap: 40px; white-space: nowrap;
+  animation: marquee 28s linear infinite;
+}
+.strip-item {
+  display: flex; align-items: center; gap: 10px;
+  font-size: 0.88rem; font-weight: 800; color: rgba(255,255,255,0.75);
+  flex-shrink: 0;
+}
+.strip-emoji { font-size: 1rem; }
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* SECTION */
+section { padding: 72px 0; }
+.section-eyebrow {
+  font-size: 0.72rem; font-weight: 800;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--red); margin-bottom: 10px; display: block;
+}
+.section-title {
+  font-family: 'Fredoka One', sans-serif;
+  font-size: clamp(1.9rem, 4vw, 3rem);
+  line-height: 1.1; margin-bottom: 12px;
+}
+.section-lead { font-size: 1rem; color: var(--muted); line-height: 1.75; max-width: 60ch; }
+.section-head { margin-bottom: 40px; }
+
+/* CARDS GRID */
+.cards-grid { display: grid; gap: 16px; }
+.cards-4 { grid-template-columns: repeat(4, 1fr); }
+.cards-3 { grid-template-columns: repeat(3, 1fr); }
+.cards-2 { grid-template-columns: repeat(2, 1fr); }
+
+.feat-card {
+  background: white; border-radius: var(--r);
+  padding: 24px; box-shadow: var(--shadow);
+  border: 2px solid rgba(26,26,46,0.05);
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+.feat-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+.feat-card-icon {
+  width: 52px; height: 52px; border-radius: 14px;
+  display: grid; place-items: center;
+  font-size: 24px; margin-bottom: 14px;
+}
+.ic-red { background: rgba(230,57,70,0.12); }
+.ic-orange { background: rgba(244,162,97,0.18); }
+.ic-yellow { background: rgba(249,199,79,0.2); }
+.ic-teal { background: rgba(46,196,182,0.15); }
+.ic-green { background: rgba(87,204,153,0.15); }
+.ic-purple { background: rgba(155,93,229,0.12); }
+.ic-blue { background: rgba(58,134,255,0.12); }
+.feat-card h3 { font-size: 1.05rem; font-weight: 800; margin-bottom: 8px; }
+.feat-card p { font-size: 0.88rem; color: var(--muted); line-height: 1.65; }
+.feat-card .page-tag {
+  font-size: 0.66rem; font-weight: 800;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--red); margin-bottom: 8px; display: block;
+}
+.feat-card.highlight { background: linear-gradient(135deg, rgba(249,199,79,0.15), white); border-color: rgba(249,199,79,0.4); }
+
+/* DEMO */
+.demo-bg { background: linear-gradient(180deg, #fff8e8 0%, white 100%); }
+.demo-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 48px; align-items: start; }
+.demo-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+.demo-tab {
+  background: white; border: 2px solid rgba(26,26,46,0.1);
+  border-radius: 100px; padding: 7px 16px;
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.82rem; font-weight: 800; color: var(--ink-soft);
+  cursor: pointer; transition: all 0.2s;
+}
+.demo-tab:hover { border-color: var(--teal); color: var(--teal); }
+.demo-tab.active { background: var(--teal); border-color: var(--teal); color: white; }
+
+.demo-panel {
+  background: white; border-radius: var(--r-lg);
+  padding: 28px; box-shadow: var(--shadow-lg);
+  border: 2px solid rgba(46,196,182,0.2);
+  min-height: 360px;
+}
+.demo-content { display: none; }
+.demo-content.active { display: block; }
+.demo-title {
+  font-family: 'Fredoka One', sans-serif;
+  font-size: 1.4rem; margin-bottom: 4px;
+}
+.demo-sub { font-size: 0.82rem; color: var(--muted); font-weight: 700; margin-bottom: 18px; }
+
+/* mini thermo */
+.mini-thermo { display: flex; flex-direction: column; gap: 8px; }
+.mt-level {
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 14px; border-radius: 12px;
+  font-size: 0.84rem; font-weight: 800;
+  border: 2px solid transparent;
+}
+.mt-level .mt-dot { width: 12px; height: 12px; border-radius: 50%; flex-shrink: 0; }
+.mt-level .mt-circle {
+  width: 20px; height: 20px; border-radius: 50%;
+  border: 2px solid currentColor; margin-left: auto; flex-shrink: 0;
+}
+.mt-explosive { background: rgba(139,0,0,0.10); color: #8b0000; border-color: rgba(139,0,0,0.2); }
+.mt-vangry { background: rgba(230,57,70,0.10); color: var(--red); border-color: rgba(230,57,70,0.2); }
+.mt-angry { background: rgba(244,162,97,0.15); color: #c4500a; border-color: rgba(244,162,97,0.3); }
+.mt-upset { background: rgba(249,199,79,0.15); color: #b8860b; border-color: rgba(249,199,79,0.3); }
+.mt-bothered { background: rgba(87,204,153,0.12); color: #2d7a55; border-color: rgba(87,204,153,0.25); }
+.mt-calm { background: rgba(46,196,182,0.12); color: #1a8a82; border-color: rgba(46,196,182,0.25); }
+.mt-dot-dk { background: #8b0000; }
+.mt-dot-red { background: var(--red); }
+.mt-dot-ora { background: var(--orange); }
+.mt-dot-yel { background: var(--yellow); }
+.mt-dot-grn { background: var(--green); }
+.mt-dot-tea { background: var(--teal); }
+
+/* demo journal */
+.demo-field {
+  border-radius: 12px; padding: 12px 14px; margin-bottom: 10px;
+  border: 2px solid transparent;
+}
+.df-purple { background: rgba(155,93,229,0.08); border-color: rgba(155,93,229,0.2); }
+.df-red { background: rgba(230,57,70,0.08); border-color: rgba(230,57,70,0.2); }
+.df-orange { background: rgba(244,162,97,0.12); border-color: rgba(244,162,97,0.25); }
+.df-teal { background: rgba(46,196,182,0.10); border-color: rgba(46,196,182,0.22); }
+.df-green { background: rgba(87,204,153,0.10); border-color: rgba(87,204,153,0.22); }
+.demo-field-label {
+  font-size: 0.68rem; font-weight: 800;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  margin-bottom: 6px; display: block;
+}
+.df-purple .demo-field-label { color: var(--purple); }
+.df-red .demo-field-label { color: var(--red); }
+.df-orange .demo-field-label { color: #c4500a; }
+.df-teal .demo-field-label { color: #1a8a82; }
+.df-green .demo-field-label { color: #2d7a55; }
+.demo-lines { display: grid; gap: 8px; }
+.demo-line { height: 2px; background: rgba(26,26,46,0.10); border-radius: 100px; }
+
+/* demo quiz */
+.quiz-scenario {
+  background: rgba(230,57,70,0.08); border-radius: 12px;
+  padding: 12px 14px; margin-bottom: 12px;
+  font-size: 0.88rem; font-weight: 800; color: var(--ink);
+}
+.quiz-options { display: flex; flex-direction: column; gap: 8px; }
+.quiz-opt {
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 14px; border-radius: 12px;
+  font-size: 0.84rem; font-weight: 700;
+  border: 2px solid rgba(26,26,46,0.10);
+  background: white;
+}
+.quiz-opt .qo-circle { width: 18px; height: 18px; border-radius: 50%; border: 2px solid currentColor; flex-shrink: 0; }
+.quiz-opt.best { background: rgba(46,196,182,0.12); border-color: var(--teal); color: var(--teal); }
+.quiz-opt.best .qo-circle { background: var(--teal); border-color: var(--teal); }
+.quiz-opt.best .qo-circle::after { content: '✓'; display: block; color: white; font-size: 10px; font-weight: 900; text-align: center; line-height: 14px; }
+
+/* demo badges */
+.demo-badges { display: flex; flex-wrap: wrap; gap: 10px; }
+.demo-badge {
+  display: flex; flex-direction: column; align-items: center; gap: 4px;
+  width: 72px;
+}
+.db-circle {
+  width: 56px; height: 56px; border-radius: 50%;
+  display: grid; place-items: center;
+  font-size: 22px; border: 3px solid;
+  position: relative;
+}
+.db-earned { box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
+.db-locked { opacity: 0.35; filter: grayscale(1); }
+.db-star { position: absolute; bottom: -6px; right: -6px; font-size: 14px; }
+.db-label { font-size: 0.62rem; font-weight: 800; color: var(--muted); text-align: center; line-height: 1.2; }
+
+/* demo features list */
+.demo-features { display: grid; gap: 18px; }
+.demo-feature { display: flex; gap: 14px; align-items: flex-start; }
+.demo-feature-icon {
+  width: 42px; height: 42px; border-radius: 12px;
+  display: grid; place-items: center;
+  font-size: 20px; flex-shrink: 0;
+}
+.demo-feature h4 { font-size: 0.95rem; font-weight: 800; margin-bottom: 4px; }
+.demo-feature p { font-size: 0.84rem; color: var(--muted); line-height: 1.6; }
+
+/* WHO */
+.who-bg { background: #f0fdf9; }
+.who-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.who-card {
+  background: white; border-radius: var(--r);
+  padding: 26px; box-shadow: var(--shadow);
+  border: 2px solid rgba(46,196,182,0.15);
+}
+.who-card h3 { font-size: 1.1rem; font-weight: 800; margin-bottom: 14px; }
+.who-list { list-style: none; display: grid; gap: 10px; }
+.who-list li {
+  font-size: 0.9rem; color: var(--muted); line-height: 1.5;
+  display: flex; align-items: flex-start; gap: 8px;
+}
+.who-list li::before { content: '✓'; color: var(--teal); font-weight: 900; flex-shrink: 0; }
+
+/* PRICING */
+.pricing-bg { background: #fff8e8; }
+.pricing-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; }
+.price-card {
+  background: white; border-radius: var(--r-lg);
+  padding: 30px; box-shadow: var(--shadow);
+  border: 2px solid rgba(26,26,46,0.06);
+}
+.price-card.featured {
+  background: var(--ink); border: none;
+}
+.price-tag {
+  font-size: 0.68rem; font-weight: 800;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  background: rgba(249,199,79,0.25); color: #8a6a00;
+  padding: 4px 12px; border-radius: 100px;
+  display: inline-block; margin-bottom: 12px;
+}
+.price-card.featured .price-tag { background: rgba(249,199,79,0.2); color: var(--yellow); }
+.price-name { font-family: 'Fredoka One', sans-serif; font-size: 1.4rem; margin-bottom: 6px; }
+.price-card.featured .price-name { color: white; }
+.price-amount {
+  font-family: 'Fredoka One', sans-serif;
+  font-size: 3.5rem; line-height: 1; margin: 10px 0;
+  color: var(--red);
+}
+.price-card.featured .price-amount { color: var(--yellow); }
+.price-note { font-size: 0.84rem; color: var(--muted); }
+.price-card.featured .price-note { color: rgba(255,255,255,0.5); }
+.price-list { list-style: none; display: grid; gap: 10px; margin: 18px 0 22px; }
+.price-list li {
+  font-size: 0.9rem; color: var(--muted);
+  display: flex; align-items: flex-start; gap: 8px; line-height: 1.5;
+}
+.price-card.featured .price-list li { color: rgba(255,255,255,0.7); }
+.price-list li::before { content: '✓'; color: var(--teal); font-weight: 900; flex-shrink: 0; }
+.price-card.featured .price-list li::before { color: var(--yellow); }
+
+/* TESTI */
+.testi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.testi-card {
+  background: white; border-radius: var(--r);
+  padding: 22px; box-shadow: var(--shadow);
+  border: 2px solid rgba(26,26,46,0.05);
+}
+.testi-stars { color: var(--yellow); font-size: 1rem; margin-bottom: 10px; }
+.testi-text { font-size: 0.9rem; color: var(--ink-soft); line-height: 1.7; font-style: italic; margin-bottom: 12px; }
+.testi-author { font-size: 0.82rem; font-weight: 800; color: var(--muted); }
+
+/* FAQ */
+.faq-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.faq-item {
+  background: white; border-radius: var(--r);
+  padding: 20px; box-shadow: var(--shadow);
+  border: 2px solid rgba(26,26,46,0.05);
+}
+.faq-item h3 { font-size: 0.95rem; font-weight: 800; margin-bottom: 8px; }
+.faq-item p { font-size: 0.87rem; color: var(--muted); line-height: 1.7; }
+
+/* CTA */
+.cta-band {
+  background: var(--red); border-radius: var(--r-lg);
+  padding: 52px; text-align: center;
+  position: relative; overflow: hidden;
+  box-shadow: 0 12px 48px rgba(230,57,70,0.35);
+}
+.cta-band::before {
+  content: '😤 😠 😤 😡 😤 😠 😤 😡 😤 😠 😤 😡 😤 😠 😤 😡';
+  position: absolute; top: 16px; left: 0; right: 0;
+  font-size: 1.4rem; opacity: 0.12; letter-spacing: 8px;
+  pointer-events: none; white-space: nowrap; overflow: hidden;
+}
+.cta-band h2 {
+  font-family: 'Fredoka One', sans-serif;
+  font-size: clamp(1.8rem, 4vw, 3rem);
+  color: white; margin-bottom: 12px;
+  position: relative; z-index: 1;
+}
+.cta-band p {
+  font-size: 1rem; color: rgba(255,255,255,0.8);
+  line-height: 1.7; max-width: 52ch; margin: 0 auto 28px;
+  position: relative; z-index: 1;
+}
+.cta-group {
+  display: flex; gap: 12px; justify-content: center;
+  flex-wrap: wrap; position: relative; z-index: 1;
+}
+
+/* FOOTER */
+footer { background: var(--ink); padding: 44px 0; }
+.footer-inner {
+  display: flex; justify-content: space-between;
+  align-items: center; gap: 24px; flex-wrap: wrap;
+}
+.footer-brand {
+  font-family: 'Fredoka One', sans-serif;
+  font-size: 1.1rem; color: var(--yellow);
+}
+.footer-tagline { font-size: 0.8rem; color: rgba(255,255,255,0.4); margin-top: 4px; }
+.footer-links { display: flex; gap: 18px; flex-wrap: wrap; }
+.footer-links a {
+  font-size: 0.82rem; font-weight: 700;
+  color: rgba(255,255,255,0.5); text-decoration: none; transition: color 0.2s;
+}
+.footer-links a:hover { color: white; }
+.footer-copy { font-size: 0.78rem; color: rgba(255,255,255,0.3); }
+
+/* REVEAL */
+.reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.55s ease, transform 0.55s ease; }
+.reveal.show { opacity: 1; transform: none; }
+.rd1 { transition-delay: 0.1s; }
+.rd2 { transition-delay: 0.2s; }
+.rd3 { transition-delay: 0.3s; }
+
+/* RESPONSIVE */
+@media (max-width: 960px) {
+  .cards-4 { grid-template-columns: repeat(2, 1fr); }
+  .hero-grid, .demo-grid, .pricing-grid { grid-template-columns: 1fr; }
+  .who-grid, .testi-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  section { padding: 48px 0; }
+  .hero { padding: 48px 0 36px; }
+  .nav-links { display: none; }
+  .cards-3 { grid-template-columns: 1fr; }
+  .faq-grid { grid-template-columns: 1fr; }
+  .cta-band { padding: 36px 22px; }
+  .cards-4 { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 400px) {
+  .cards-4 { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap nav-inner">
+    <a class="nav-brand" href="#">
+      <div class="nav-brand-icon">😤</div>
+      Kids Anger Management Pack
+    </a>
+    <div class="nav-links">
+      <a href="#pages">What's inside</a>
+      <a href="#for-who">For who</a>
+      <a href="#demo">Preview</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+      <a class="btn btn-primary" href="journal.html">Open Interactive</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-blob hb1"></div>
+  <div class="hero-blob hb2"></div>
+  <div class="hero-blob hb3"></div>
+  <div class="wrap hero-grid">
+    <div>
+      <div class="hero-eyebrow reveal">🧠 Printable & Interactive · ADHD-friendly</div>
+      <h1 class="reveal rd1">Help kids tame the <span class="red">anger</span> monster — <span class="teal">one step</span> at a time.</h1>
+      <p class="hero-lead reveal rd2">A 10-page printable workbook designed to help children aged 5–12 understand their anger, use calm-down tools, and make better choices — with zero pressure.</p>
+      <div class="hero-actions reveal rd2">
+        <a class="btn btn-primary btn-lg" href="journal.html">Try Interactive Version →</a>
+        <a class="btn btn-secondary btn-lg" href="#pages">See What's Inside</a>
+      </div>
+      <div class="hero-chips reveal rd3">
+        <div class="hero-chip">🖨 Print at Home</div>
+        <div class="hero-chip">⚡ Instant Download</div>
+        <div class="hero-chip">♾ Unlimited Copies</div>
+        <div class="hero-chip">🧠 ADHD & Autism Friendly</div>
+      </div>
+    </div>
+    <div class="reveal rd2">
+      <div class="hero-card">
+        <div class="hero-card-title">Anger Management Pack</div>
+        <div class="hero-card-sub">Kids Workbook — Ages 5–12</div>
+        <div class="thermo-mini">
+          <div class="thermo-level tl-explosive"><div class="tl-dot" style="background:#8b0000"></div>💥 Explosive! — About to lose control: STOP!</div>
+          <div class="thermo-level tl-vangry"><div class="tl-dot" style="background:var(--red)"></div>😡 Very Angry — Want to shout or hit something</div>
+          <div class="thermo-level tl-angry"><div class="tl-dot" style="background:var(--orange)"></div>😠 Angry — My heart is beating fast</div>
+          <div class="thermo-level tl-upset"><div class="tl-dot" style="background:var(--yellow)"></div>😟 Upset — My tummy feels tight</div>
+          <div class="thermo-level tl-bothered"><div class="tl-dot" style="background:var(--green)"></div>😕 A Little Bothered — Something feels off</div>
+          <div class="thermo-level tl-calm"><div class="tl-dot" style="background:var(--teal)"></div>😊 Calm — Feeling peaceful and relaxed</div>
+        </div>
+        <div class="hero-card-footer">
+          <div>
+            <div class="hero-pages">10</div>
+            <div class="hero-pages-lbl">printable pages</div>
+          </div>
+          <a class="btn btn-teal btn-lg" href="journal.html">Open Interactive →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STRIP -->
+<div class="strip">
+  <div class="strip-inner">
+    <div class="strip-item"><span class="strip-emoji">🌡️</span>Anger Thermometer</div>
+    <div class="strip-item"><span class="strip-emoji">🧠</span>Body Awareness</div>
+    <div class="strip-item"><span class="strip-emoji">🛑</span>Stop, Think, Choose</div>
+    <div class="strip-item"><span class="strip-emoji">🧰</span>Calm-Down Toolbox</div>
+    <div class="strip-item"><span class="strip-emoji">📓</span>Reflection Journal</div>
+    <div class="strip-item"><span class="strip-emoji">🎯</span>Problem Solving</div>
+    <div class="strip-item"><span class="strip-emoji">📊</span>Weekly Tracker</div>
+    <div class="strip-item"><span class="strip-emoji">🏅</span>Reward Badges</div>
+    <div class="strip-item"><span class="strip-emoji">🌡️</span>Anger Thermometer</div>
+    <div class="strip-item"><span class="strip-emoji">🧠</span>Body Awareness</div>
+    <div class="strip-item"><span class="strip-emoji">🛑</span>Stop, Think, Choose</div>
+    <div class="strip-item"><span class="strip-emoji">🧰</span>Calm-Down Toolbox</div>
+    <div class="strip-item"><span class="strip-emoji">📓</span>Reflection Journal</div>
+    <div class="strip-item"><span class="strip-emoji">🎯</span>Problem Solving</div>
+    <div class="strip-item"><span class="strip-emoji">📊</span>Weekly Tracker</div>
+    <div class="strip-item"><span class="strip-emoji">🏅</span>Reward Badges</div>
+  </div>
+</div>
+
+<!-- PAGES -->
+<section id="pages">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="section-eyebrow">What's inside</span>
+      <h2 class="section-title">10 pages. Every tool a child needs<br>to understand and manage anger.</h2>
+      <p class="section-lead">Each page is visual, child-friendly, and built to use in the moment — not just in theory.</p>
+    </div>
+    <div class="cards-grid cards-4">
+      <div class="feat-card reveal">
+        <div class="feat-card-icon ic-red">🌡️</div>
+        <span class="page-tag">Page 2</span>
+        <h3>Anger Thermometer</h3>
+        <p>6 levels from Calm to Explosive. Kids point, color, or clip their feeling — instantly and visually.</p>
+      </div>
+      <div class="feat-card reveal rd1">
+        <div class="feat-card-icon ic-orange">🧍</div>
+        <span class="page-tag">Page 3</span>
+        <h3>Body Awareness</h3>
+        <p>Where do I feel anger? Kids map physical sensations (face, tummy, fists, legs) on a body outline.</p>
+      </div>
+      <div class="feat-card reveal rd2">
+        <div class="feat-card-icon ic-yellow">🛑</div>
+        <span class="page-tag">Page 4</span>
+        <h3>Stop, Think, Choose</h3>
+        <p>A 3-step framework to pause before reacting. Includes a practice scenario to apply it right away.</p>
+      </div>
+      <div class="feat-card reveal rd3">
+        <div class="feat-card-icon ic-teal">🧰</div>
+        <span class="page-tag">Page 5</span>
+        <h3>Calm-Down Toolbox</h3>
+        <p>8 illustrated tools: box breathing, walk away, cold water, lion breath, draw it out, and more.</p>
+      </div>
+    </div>
+    <div class="cards-grid cards-4" style="margin-top:16px">
+      <div class="feat-card highlight reveal">
+        <div class="feat-card-icon ic-purple">📓</div>
+        <span class="page-tag">Page 6</span>
+        <h3>Reflection Journal</h3>
+        <p>What happened? How did I feel? What could I do differently? Structured reflection after any episode.</p>
+      </div>
+      <div class="feat-card highlight reveal rd1">
+        <div class="feat-card-icon ic-red">🎯</div>
+        <span class="page-tag">Page 7</span>
+        <h3>Problem-Solving Scenarios</h3>
+        <p>3 real-life situations with multiple-choice answers. Kids spot the best reaction and write their own scenario.</p>
+      </div>
+      <div class="feat-card highlight reveal rd2">
+        <div class="feat-card-icon ic-blue">📊</div>
+        <span class="page-tag">Page 8</span>
+        <h3>Weekly Anger Tracker</h3>
+        <p>Daily log: anger level (1–5), trigger, tool used, did it help? A weekly reflection builds self-awareness over time.</p>
+      </div>
+      <div class="feat-card highlight reveal rd3">
+        <div class="feat-card-icon ic-yellow">🏅</div>
+        <span class="page-tag">Page 9</span>
+        <h3>Calm Champion Badges</h3>
+        <p>6 reward badges to color, cut out, and display. Earn one every time you use a calm-down tool!</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOR WHO -->
+<section class="who-bg" id="for-who">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="section-eyebrow">For who</span>
+      <h2 class="section-title">Built for real kids in real moments.</h2>
+      <p class="section-lead">Whether your child melts down often or just needs better tools, this pack meets them where they are.</p>
+    </div>
+    <div class="who-grid">
+      <div class="who-card reveal">
+        <h3>🎯 Perfect for kids who…</h3>
+        <ul class="who-list">
+          <li>struggle to control anger or big emotions</li>
+          <li>hit, shout, or shut down when frustrated</li>
+          <li>have trouble identifying how they feel</li>
+          <li>need visual supports to stay grounded</li>
+        </ul>
+      </div>
+      <div class="who-card reveal rd1">
+        <h3>👪 Great for parents & caregivers who…</h3>
+        <ul class="who-list">
+          <li>want a calm, non-punitive approach</li>
+          <li>need a tool to use right after an episode</li>
+          <li>want to teach skills, not just stop behaviors</li>
+          <li>prefer printable tools they can reuse</li>
+        </ul>
+      </div>
+      <div class="who-card reveal rd2">
+        <h3>🏫 Ideal for educators & therapists…</h3>
+        <ul class="who-list">
+          <li>SEL-aligned classroom tool</li>
+          <li>Works in 1:1 or small group sessions</li>
+          <li>ADHD & autism-friendly visual format</li>
+          <li>Print multiple copies for the whole class</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DEMO -->
+<section class="demo-bg" id="demo">
+  <div class="wrap">
+    <div class="demo-grid">
+      <div>
+        <div class="section-head reveal">
+          <span class="section-eyebrow">Interactive preview</span>
+          <h2 class="section-title">Try it before you print.</h2>
+          <p class="section-lead">The interactive version lets your child try every tool right in the browser — with real interactivity, auto-save, and a working anger thermometer.</p>
+        </div>
+        <div class="demo-features reveal">
+          <div class="demo-feature">
+            <div class="demo-feature-icon ic-red">🌡️</div>
+            <div>
+              <h4>Clickable Thermometer</h4>
+              <p>Kids tap their anger level and the thermometer responds visually in real time.</p>
+            </div>
+          </div>
+          <div class="demo-feature">
+            <div class="demo-feature-icon ic-teal">🎯</div>
+            <div>
+              <h4>Interactive Quiz</h4>
+              <p>Problem-solving scenarios with instant feedback — choose an answer and see if it's the best choice.</p>
+            </div>
+          </div>
+          <div class="demo-feature">
+            <div class="demo-feature-icon ic-yellow">🏅</div>
+            <div>
+              <h4>Badges to Earn & Unlock</h4>
+              <p>Kids earn badges by completing activities. Each badge is saved and stays unlocked.</p>
+            </div>
+          </div>
+        </div>
+        <div style="margin-top:28px" class="reveal">
+          <a class="btn btn-primary btn-lg" href="journal.html">Open Interactive Journal →</a>
+        </div>
+      </div>
+
+      <div class="reveal rd1">
+        <div class="demo-tabs">
+          <button class="demo-tab active" data-tab="thermo">Thermometer</button>
+          <button class="demo-tab" data-tab="journal">Journal</button>
+          <button class="demo-tab" data-tab="quiz">Quiz</button>
+          <button class="demo-tab" data-tab="badges">Badges</button>
+        </div>
+        <div class="demo-panel">
+
+          <div class="demo-content active" data-content="thermo">
+            <div class="demo-title">🌡️ Anger Thermometer</div>
+            <div class="demo-sub">Tap a level to select how you feel</div>
+            <div class="mini-thermo">
+              <div class="mt-level mt-explosive"><div class="mt-dot mt-dot-dk"></div>💥 Explosive! <div class="mt-circle"></div></div>
+              <div class="mt-level mt-vangry"><div class="mt-dot mt-dot-red"></div>😡 Very Angry <div class="mt-circle"></div></div>
+              <div class="mt-level mt-angry"><div class="mt-dot mt-dot-ora"></div>😠 Angry <div class="mt-circle" style="background:var(--orange);border-color:var(--orange)"><span style="color:white;font-size:10px;font-weight:900">✓</span></div></div>
+              <div class="mt-level mt-upset"><div class="mt-dot mt-dot-yel"></div>😟 Upset <div class="mt-circle"></div></div>
+              <div class="mt-level mt-bothered"><div class="mt-dot mt-dot-grn"></div>😕 A Little Bothered <div class="mt-circle"></div></div>
+              <div class="mt-level mt-calm"><div class="mt-dot mt-dot-tea"></div>😊 Calm <div class="mt-circle"></div></div>
+            </div>
+          </div>
+
+          <div class="demo-content" data-content="journal">
+            <div class="demo-title">📓 Reflection Journal</div>
+            <div class="demo-sub">Write or draw what happened</div>
+            <div class="demo-field df-purple">
+              <span class="demo-field-label">What happened?</span>
+              <div class="demo-lines"><div class="demo-line"></div><div class="demo-line" style="width:80%"></div></div>
+            </div>
+            <div class="demo-field df-red">
+              <span class="demo-field-label">How did I feel?</span>
+              <div class="demo-lines"><div class="demo-line"></div><div class="demo-line" style="width:72%"></div></div>
+            </div>
+            <div class="demo-field df-orange">
+              <span class="demo-field-label">What did I do?</span>
+              <div class="demo-lines"><div class="demo-line"></div><div class="demo-line" style="width:88%"></div></div>
+            </div>
+            <div class="demo-field df-green">
+              <span class="demo-field-label">What could I do differently?</span>
+              <div class="demo-lines"><div class="demo-line"></div><div class="demo-line" style="width:65%"></div></div>
+            </div>
+          </div>
+
+          <div class="demo-content" data-content="quiz">
+            <div class="demo-title">🎯 Problem-Solving</div>
+            <div class="demo-sub">Choose the best reaction</div>
+            <div class="quiz-scenario">Your friend won't let you play their game.</div>
+            <div class="quiz-options">
+              <div class="quiz-opt"><div class="qo-circle"></div>Walk away feeling angry</div>
+              <div class="quiz-opt best"><div class="qo-circle"></div>Ask to take turns — Best choice! 🎉</div>
+              <div class="quiz-opt"><div class="qo-circle"></div>Cry and give up</div>
+            </div>
+          </div>
+
+          <div class="demo-content" data-content="badges">
+            <div class="demo-title">🏅 Calm Champion Badges</div>
+            <div class="demo-sub">Earn badges by completing activities</div>
+            <div class="demo-badges">
+              <div class="demo-badge">
+                <div class="db-circle db-earned" style="background:rgba(249,199,79,0.2);border-color:var(--yellow)">🏆<span class="db-star">⭐</span></div>
+                <div class="db-label">Calm Champion!</div>
+              </div>
+              <div class="demo-badge">
+                <div class="db-circle db-earned" style="background:rgba(87,204,153,0.2);border-color:var(--green)">✅<span class="db-star">⭐</span></div>
+                <div class="db-label">I Did It!</div>
+              </div>
+              <div class="demo-badge">
+                <div class="db-circle db-earned" style="background:rgba(46,196,182,0.2);border-color:var(--teal)">💨<span class="db-star">⭐</span></div>
+                <div class="db-label">Breathing Hero!</div>
+              </div>
+              <div class="demo-badge">
+                <div class="db-circle db-locked" style="background:rgba(155,93,229,0.15);border-color:var(--purple)">🧠</div>
+                <div class="db-label">Think First!</div>
+              </div>
+              <div class="demo-badge">
+                <div class="db-circle db-locked" style="background:rgba(58,134,255,0.12);border-color:var(--blue)">⭐</div>
+                <div class="db-label">Great Choice!</div>
+              </div>
+              <div class="demo-badge">
+                <div class="db-circle db-locked" style="background:rgba(230,57,70,0.1);border-color:var(--red)">🦁</div>
+                <div class="db-label">Anger Tamer!</div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing-bg" id="pricing">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="section-eyebrow">Pricing</span>
+      <h2 class="section-title">Simple. One-time. Yours forever.</h2>
+      <p class="section-lead">No subscription. Print unlimited copies, use the interactive version for free.</p>
+    </div>
+    <div class="pricing-grid">
+      <div class="price-card reveal">
+        <div class="price-tag">Free access</div>
+        <div class="price-name">Interactive Journal</div>
+        <div class="price-amount" style="color:var(--teal)">Free</div>
+        <div class="price-note">Always available at this link</div>
+        <ul class="price-list">
+          <li>Clickable anger thermometer</li>
+          <li>Fillable reflection journal (auto-saves)</li>
+          <li>Interactive problem-solving quiz</li>
+          <li>Weekly tracker with editable fields</li>
+          <li>Unlockable badge system</li>
+          <li>Works offline after first visit</li>
+        </ul>
+        <a class="btn btn-teal btn-lg" href="journal.html">Open Interactive →</a>
+      </div>
+      <div class="price-card featured reveal rd1">
+        <div class="price-tag">Printable PDF</div>
+        <div class="price-name">Anger Management Pack</div>
+        <div class="price-amount">$7.90</div>
+        <div class="price-note">One-time · Instant download</div>
+        <ul class="price-list">
+          <li>Full 10-page printable PDF, A4 format</li>
+          <li>Anger thermometer (color & point)</li>
+          <li>Body awareness diagram</li>
+          <li>Stop, Think, Choose framework</li>
+          <li>Calm-down toolbox with 8 tools</li>
+          <li>Reflection journal & weekly tracker</li>
+          <li>Reward badges to color & cut out</li>
+          <li>Parents & caregivers guide page</li>
+        </ul>
+        <a class="btn btn-yellow btn-lg" href="https://etsy.com" target="_blank">Buy on Etsy →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="reviews">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="section-eyebrow">Reviews</span>
+      <h2 class="section-title">What parents & teachers say.</h2>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card reveal">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"My 7-year-old loves the thermometer. She now points to it instead of screaming — that alone is worth everything."</p>
+        <div class="testi-author">— Parent of a 7-year-old</div>
+      </div>
+      <div class="testi-card reveal rd1">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"I use this with my ADHD students and it's the first anger tool they actually want to use. The badges make all the difference."</p>
+        <div class="testi-author">— Elementary school counselor</div>
+      </div>
+      <div class="testi-card reveal rd2">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"Clear, visual, and non-shaming. We've been using it for 3 weeks and I can already see my son making better choices."</p>
+        <div class="testi-author">— Parent of a child with autism</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" style="background:#f0fdf9">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="section-eyebrow">FAQ</span>
+      <h2 class="section-title">Questions answered.</h2>
+    </div>
+    <div class="faq-grid">
+      <div class="faq-item reveal">
+        <h3>What age is this for?</h3>
+        <p>Designed for children aged 5–12. Younger kids will need adult guidance; older kids (10–12) can use most pages independently.</p>
+      </div>
+      <div class="faq-item reveal rd1">
+        <h3>Can I print it multiple times?</h3>
+        <p>Yes! All pages are designed to be reused. Print as many copies as you need for personal, family, or classroom use.</p>
+      </div>
+      <div class="faq-item reveal">
+        <h3>Is it good for ADHD / autism?</h3>
+        <p>Absolutely. The visual, step-by-step format is specifically recommended for neurodivergent children. The parents guide page includes specific ADHD & autism tips.</p>
+      </div>
+      <div class="faq-item reveal rd1">
+        <h3>What's the difference between free and paid?</h3>
+        <p>The free interactive version is a digital web app. The paid PDF is for printing — it includes all 10 pages in a high-quality, print-ready format.</p>
+      </div>
+      <div class="faq-item reveal">
+        <h3>Do I need a special app?</h3>
+        <p>No. The printable version is a standard PDF. The interactive version works in any web browser — no app store, no download needed.</p>
+      </div>
+      <div class="faq-item reveal rd1">
+        <h3>Can I use it in a classroom?</h3>
+        <p>Yes, for personal and single-classroom use. If you need a site license for multiple classrooms, contact us on Etsy.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section>
+  <div class="wrap">
+    <div class="cta-band reveal">
+      <h2>Give your child the tools to calm the storm. 🌈</h2>
+      <p>Anger is normal. What matters is what kids do with it. This pack gives them a safe, visual, and effective way to understand and manage big feelings.</p>
+      <div class="cta-group">
+        <a class="btn btn-yellow btn-lg" href="journal.html">Try Free Interactive →</a>
+        <a class="btn" style="background:white;color:var(--red);font-weight:800;padding:15px 32px;border-radius:100px;font-size:1rem" href="https://etsy.com" target="_blank">Buy Printable PDF →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap footer-inner">
+    <div>
+      <div class="footer-brand">😤 Kids Anger Management Pack</div>
+      <div class="footer-tagline">Printable & Interactive · Ages 5–12 · ADHD-friendly</div>
+    </div>
+    <div class="footer-links">
+      <a href="#pages">What's inside</a>
+      <a href="#for-who">For who</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+      <a href="journal.html">Interactive Version</a>
+    </div>
+    <div class="footer-copy">© 2025 Johanna Castagna — All rights reserved</div>
+  </div>
+</footer>
+
+<script>
+document.querySelectorAll('.demo-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.demo-tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.demo-content').forEach(c => c.classList.remove('active'));
+    tab.classList.add('active');
+    document.querySelector(`[data-content="${tab.dataset.tab}"]`).classList.add('active');
+  });
+});
+
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('show'); obs.unobserve(e.target); } });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+document.querySelectorAll('.hero .reveal').forEach(el => el.classList.add('show'));
+</script>
+</body>
+</html>
